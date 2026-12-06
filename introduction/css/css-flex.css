@@ -1,0 +1,35 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px;
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.navbar a {
+  flex: 0 1 auto;
+}
+
+.container {
+  display: flex;
+  flex: 1 0 auto;
+}
+
+.collage div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 800px) {
+  body {
+    padding: 16px;
+  }
+}

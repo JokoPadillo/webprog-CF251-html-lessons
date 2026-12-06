@@ -1,0 +1,134 @@
+@font-face {
+  font-family: "JuliaMono";
+  src: url("https://cdn.jsdelivr.net/gh/cormullion/juliamono@master/webfonts/JuliaMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "JuliaMono", monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #f7fafc;
+  background-color: #315f84;
+}
+
+h1 {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 0 0 1.25rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 20px;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid #aac5d9;
+  margin-bottom: 8px;
+}
+
+header p, dl, ul, ol { margin: 0; }
+
+.avatar {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #aac5d9;
+  color: #193247;
+  object-fit: cover;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.container { padding: 24px 0; }
+
+.AboutMe, .Gallery, .layout-placeholder { border: 3px solid white; }
+
+.AboutMe {
+  padding: 32px;
+  background-color: #dcebf5;
+  color: #193247;
+}
+
+.Gallery {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background-color: #e4e9eb;
+  color: #193247;
+}
+
+.layout-placeholder { background-color: #aac5d9; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: transparent;
+}
+
+th, td {
+  padding: 14px 8px;
+  text-align: left;
+  vertical-align: top;
+  border: 0;
+  border-bottom: 1px solid #315f84;
+  overflow-wrap: anywhere;
+}
+
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+th { width: 34%; }
+th, dt { font-weight: 600; }
+ul, ol { padding-left: 1.2rem; }
+dd { margin: 0 0 6px; }
+
+.collage img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.navbar {
+  margin-top: 8px;
+  padding: 16px 24px;
+  background-color: #aac5d9;
+  border: 7px solid white;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar p { margin: 0 12px 0 0; }
+
+.navbar a {
+  padding: 8px 16px;
+  color: #193247;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background-color 0.15s;
+}
+
+.navbar a:hover, .navbar a:focus-visible { background-color: #f7fafc; }
+
+a:focus-visible {
+  outline: 2px solid #193247;
+  outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .AboutMe { padding: 20px; }
+}

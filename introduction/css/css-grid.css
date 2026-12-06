@@ -1,0 +1,51 @@
+.grid-container {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-rows: repeat(2, minmax(160px, 1fr));
+  grid-template-areas:
+    "about placeholder"
+    "about gallery";
+  gap: 24px;
+}
+
+.AboutMe { grid-area: about; }
+.layout-placeholder { grid-area: placeholder; }
+.Gallery { grid-area: gallery; }
+
+.AboutMe,
+.layout-placeholder,
+.Gallery {
+  min-width: 0;
+}
+
+.collage {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 10px;
+  margin-block: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.collage > div {
+  flex: 0 0 100px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 800px) {
+  .grid-container {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "about"
+      "placeholder"
+      "gallery";
+  }
+
+  .layout-placeholder {
+    min-height: 120px;
+  }
+}
