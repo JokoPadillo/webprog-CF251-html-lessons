@@ -10,11 +10,11 @@
 }
 
 .AboutMe { grid-area: about; }
-.layout-placeholder { grid-area: placeholder; }
+.Gambling { grid-area: placeholder; }
 .Gallery { grid-area: gallery; }
 
 .AboutMe,
-.layout-placeholder,
+.Gambling,
 .Gallery {
   min-width: 0;
 }
@@ -45,7 +45,7 @@
       "gallery";
   }
 
-  .layout-placeholder {
+  .Gambling {
     min-height: 120px;
   }
 }
