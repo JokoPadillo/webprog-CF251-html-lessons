@@ -55,7 +55,7 @@ header p, dl, ul, ol { margin: 0; }
 
 .container { padding: 24px 0; }
 
-.AboutMe, .Gallery, .layout-placeholder { border: 3px solid white; }
+.AboutMe, .Gallery, .Gambling { border: 3px solid white; }
 
 .AboutMe {
   padding: 32px;
@@ -71,7 +71,7 @@ header p, dl, ul, ol { margin: 0; }
   color: #193247;
 }
 
-.layout-placeholder { background-color: #aac5d9; }
+.Gambling { background-color: #aac5d9; }
 
 table {
   width: 100%;
