@@ -7,23 +7,23 @@
   <meta name="keywords" content="Personal Details">
   <meta name="author" content="Joko Padillo">
   <title>About Me - Joko Padillo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/css-flexbox.css">
   <link rel="stylesheet" href="css/css-grid.css?version=0.2">
-  <link rel="stylesheet" href="css/vue.css">
 </head>
 
-<body>
-  <header>
+<body class="d-flex flex-column min-vh-100">
+  <header class="d-flex align-items-center justify-content-between">
     <p><strong>Joko Padillo</strong></p>
     <img class="avatar" src="https://i.pinimg.com/originals/34/c7/e7/34c7e74291f5a4ca4c4b1587709b188c.gif" alt="Joko Padillo avatar">
   </header>
 
-  <main class="container">
-    <div class="grid-container">
-      <section class="AboutMe">
+  <main class="container-fluid d-flex px-0 py-4 flex-grow-1">
+    <div class="grid-container d-grid gap-4 w-100">
+      <section class="AboutMe card rounded-0">
         <h1>About Me: Joko Padillo</h1>
-        <table>
+        <table class="table mb-0">
           <tr>
             <th>Education</th>
             <td>Currently in College</td>
@@ -66,40 +66,42 @@
         </table>
       </section>
 
-      <div class="Gambling">
+      <div class="Gambling card rounded-0">
         <div id="app">
-          {{ message }}
+          <p id="luck-message" aria-live="polite">Ready to test your fortune?</p>
+          <button class="btn btn-light" id="generate-luck" type="button">
+            <b>Try it!</b>
+          </button>
         </div>
-        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-        <script src="js/vue.js"></script>
       </div>
 
-      <section class="Gallery">
+      <section class="Gallery card rounded-0">
         <h1>Pictures of Stuff That I Like</h1>
-        <div class="collage">
-          <div><img src="https://i.pinimg.com/736x/b4/dc/4a/b4dc4aa58d37ac525fb9bd281e6dce17.jpg" alt="Picture gallery image 1" width="100" height="100"></div>
-          <div><img src="https://i.pinimg.com/1200x/2b/b2/d6/2bb2d620f68b9b9dbb1860e46de6ee7a.jpg" alt="Picture gallery image 2" width="100" height="100"></div>
-          <div><img src="https://i.pinimg.com/736x/91/b6/37/91b637bf55ae4be22c4bc8ecb19a7f79.jpg" alt="Picture gallery image 3" width="100" height="100"></div>
-          <div><img src="https://i.pinimg.com/736x/ea/66/a9/ea66a9e9debc7c88365e0de15acfb753.jpg" alt="Picture gallery image 4" width="100" height="100"></div>
-          <div><img src="https://i.pinimg.com/736x/a2/20/93/a220930aad872b7f206b16247e5f39e5.jpg" alt="Picture gallery image 5" width="100" height="100"></div>
-          <div><img src="https://i.pinimg.com/736x/dc/85/44/dc8544b6577a5ea63a40963904ab5b7a.jpg" alt="Picture gallery image 6" width="100" height="100"></div>
-          <div><img src="https://i.pinimg.com/736x/5c/28/54/5c285445c6f6d05c7312c2af95a4f914.jpg" alt="Picture gallery image 7" width="100" height="100"></div>
-          <div><img src="https://i.pinimg.com/1200x/25/07/e0/2507e07eb41c5a93aaa898cb1b6513a1.jpg" alt="Picture gallery image 8" width="100" height="100"></div>
-          <div><img src="https://i.pinimg.com/736x/73/fc/b1/73fcb17657b3abea443f8260a598e797.jpg" alt="Picture gallery image 9" width="100" height="100"></div>
+        <div class="collage d-flex flex-nowrap overflow-x-auto">
+          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/b4/dc/4a/b4dc4aa58d37ac525fb9bd281e6dce17.jpg" alt="Picture gallery image 1" width="100" height="100"></div>
+          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/1200x/2b/b2/d6/2bb2d620f68b9b9dbb1860e46de6ee7a.jpg" alt="Picture gallery image 2" width="100" height="100"></div>
+          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/91/b6/37/91b637bf55ae4be22c4bc8ecb19a7f79.jpg" alt="Picture gallery image 3" width="100" height="100"></div>
+          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/ea/66/a9/ea66a9e9debc7c88365e0de15acfb753.jpg" alt="Picture gallery image 4" width="100" height="100"></div>
+          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/a2/20/93/a220930aad872b7f206b16247e5f39e5.jpg" alt="Picture gallery image 5" width="100" height="100"></div>
+          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/dc/85/44/dc8544b6577a5ea63a40963904ab5b7a.jpg" alt="Picture gallery image 6" width="100" height="100"></div>
+          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/5c/28/54/5c285445c6f6d05c7312c2af95a4f914.jpg" alt="Picture gallery image 7" width="100" height="100"></div>
+          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/1200x/25/07/e0/2507e07eb41c5a93aaa898cb1b6513a1.jpg" alt="Picture gallery image 8" width="100" height="100"></div>
+          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/73/fc/b1/73fcb17657b3abea443f8260a598e797.jpg" alt="Picture gallery image 9" width="100" height="100"></div>
         </div>
       </section>
     </div>
   </main>
 
   
-  <nav class="navbar" aria-label="Social links">
+  <nav class="navbar d-flex flex-wrap justify-content-center align-items-center gap-2" aria-label="Social links">
     <p><strong>Socials</strong></p>
 
-    <a href="https://www.facebook.com/joko.padillo">Facebook</a>
-    <a href="https://github.com/JokoPadillo">GitHub</a>
-    <a href="https://steamcommunity.com/profiles/76561199122316397/">Steam</a>
-    <a href="https://www.linkedin.com/in/padillojosephus/">LinkedIn</a>
+    <a class="nav-link" href="https://www.facebook.com/joko.padillo">Facebook</a>
+    <a class="nav-link" href="https://github.com/JokoPadillo">GitHub</a>
+    <a class="nav-link" href="https://steamcommunity.com/profiles/76561199122316397/">Steam</a>
+    <a class="nav-link" href="https://www.linkedin.com/in/padillojosephus/">LinkedIn</a>
   </nav>
 
+  <script src="js/myScript.js"></script>
 </body>
 </html>

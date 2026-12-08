@@ -53,8 +53,6 @@ header p, dl, ul, ol { margin: 0; }
   letter-spacing: 0.04em;
 }
 
-.container { padding: 24px 0; }
-
 .AboutMe, .Gallery, .Gambling { border: 3px solid white; }
 
 .AboutMe {
@@ -71,7 +69,43 @@ header p, dl, ul, ol { margin: 0; }
   color: #193247;
 }
 
-.Gambling { background-color: #aac5d9; }
+.Gambling {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #aac5d9;
+}
+
+#app {
+  width: 100%;
+  max-width: 32rem;
+  padding: 24px;
+  color: #193247;
+  text-align: center;
+  background-color: #dcebf5;
+  border: 2px solid white;
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(25, 50, 71, 0.2);
+}
+
+#app p {
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+#generate-luck {
+  color: #f7fafc;
+  background-color: #315f84;
+  border-color: #315f84;
+}
+
+#generate-luck:hover,
+#generate-luck:focus-visible {
+  color: #f7fafc;
+  background-color: #193247;
+  border-color: #193247;
+}
 
 table {
   width: 100%;
@@ -89,7 +123,15 @@ th, td {
   overflow-wrap: anywhere;
 }
 
-tr:last-child th, tr:last-child td { border-bottom: 0; }
+.AboutMe .table > :not(caption) > * > * {
+  padding: 14px 8px;
+  color: inherit;
+  background-color: transparent;
+  border-bottom: 1px solid #315f84;
+  box-shadow: none;
+}
+
+.AboutMe .table > tbody > tr:last-child > * { border-bottom: 0; }
 th { width: 34%; }
 th, dt { font-weight: 600; }
 ul, ol { padding-left: 1.2rem; }

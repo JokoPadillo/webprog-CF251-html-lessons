@@ -17,11 +17,6 @@ body {
   flex: 0 1 auto;
 }
 
-.container {
-  display: flex;
-  flex: 1 0 auto;
-}
-
 .collage div {
   display: flex;
   justify-content: center;
