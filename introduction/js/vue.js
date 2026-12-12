@@ -1,7 +1,3 @@
-/* ==========================================================================
-   vue.js — Content Data & Interactive Gallery Logic (Vue 3)
-   ========================================================================== */
-
 const { createApp } = Vue;
 
 // Helper to generate pastel-blue SVG placeholders so images work immediately
