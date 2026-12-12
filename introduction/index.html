@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
   <!-- Required Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/css-grid.css">
@@ -160,7 +161,7 @@
             v-for="hobby in hobbies"
             v-bind:key="hobby.title"
             class="box-card-inner hobby-card">
-            <span class="hobby-icon" aria-hidden="true">{{ hobby.icon }}</span>
+            <span class="material-symbols-outlined hobby-icon" aria-hidden="true">{{ hobby.icon }}</span>
             <h3>{{ hobby.title }}</h3>
             <p>{{ hobby.description }}</p>
           </article>

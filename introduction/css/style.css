@@ -510,3 +510,8 @@ body { font-size: 1.05rem; }
 @keyframes slide-in {
   from { opacity: 0; transform: translateX(20px); }
 }
+
+.material-symbols-outlined.hobby-icon {
+  font-size: 30px;
+  color: #4c518a;
+}

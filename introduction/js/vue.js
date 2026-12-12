@@ -80,17 +80,17 @@ createApp({
       // ====================================================================
       hobbies: [
         {
-          icon: "images/headphones.png",
+          icon: "sports_esports",
           title: "Gaming",
           description: "I mostly play Gacha Games (AK, FGO, UMA, Limbus) and JRPGS (SMT, Trails). "
         },
         {
-          icon: "💻",
+          icon: "book_ribbon",
           title: "Reading",
           description: "Avid enjoyer of Manga's and Japanese Lightnovels"
         },
         {
-          icon: "📚",
+          icon: "headphones",
           title: "Listening to Music",
           description: "Fond of Jazz, Lofi, and Techno themes"
         }
