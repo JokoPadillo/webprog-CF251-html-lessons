@@ -23,10 +23,6 @@ createApp({
       showCredits: false,
       eduIndex: 0,
       currentYear: new Date().getFullYear(),
-
-      // ====================================================================
-      // 1. EDIT YOUR PROFILE DETAILS HERE
-      // ====================================================================
       navName: "Joko",
       navAvatar: "https://i.pinimg.com/originals/34/c7/e7/34c7e74291f5a4ca4c4b1587709b188c.gif",
 
@@ -37,9 +33,6 @@ createApp({
         avatar: "images/joko.jpg"
       },
 
-      // ====================================================================
-      // 2. EDIT OR ADD YOUR CODING LANGUAGES HERE
-      // ====================================================================
       skills: [
         {
           name: "HTML",
@@ -71,9 +64,6 @@ createApp({
         }
       ],
 
-      // ====================================================================
-      // 3. EDIT OR ADD YOUR HOBBIES HERE
-      // ====================================================================
       hobbies: [
         {
           icon: "sports_esports",
@@ -92,53 +82,55 @@ createApp({
         }
       ],
 
-      // ====================================================================
-      // 4. EDIT OR ADD YOUR GALLERY IMAGES HERE
-      // Simply copy any object block below and update 'title', 'category',
-      // 'url' (e.g., 'images/photo1.jpg'), and 'caption'.
-      // ====================================================================
       galleryItems: [
         {
           id: 1,
-          title: "Morning Sky Study",
-          category: "Photography",
-          url: createPastelPlaceholder("GALLERY IMAGE 01", "#dbebfa"),
-          caption: "Clear pastel blue morning clouds photographed on campus."
+          title: "CCB5 625",
+          category: "Gaming",
+          url: "images/Screenshot_2026-12-11-17-59-29-253_com.YoStarEN.Arknights.jpg",
+          caption: "625 clear of Contigency Contract: Battleplan 5"
         },
         {
           id: 2,
-          title: "Minimalist Desk Setup",
-          category: "Workspace",
-          url: createPastelPlaceholder("GALLERY IMAGE 02", "#cce3f8"),
-          caption: "My daily study environment for coding and network labs."
+          title: "Sskait Photo Op",
+          category: "Events",
+          url: "images/G_xRKD5Q.jpg",
+          caption: "Yung time na nabudol at na starstruck ako ni Sskait"
         },
         {
           id: 3,
-          title: "Database Schema Project",
-          category: "Projects",
-          url: createPastelPlaceholder("GALLERY IMAGE 03", "#e2effb"),
-          caption: "Entity-Relationship Diagram designed in 3rd Normal Form."
+          title: "Amiya Pog",
+          category: "Miscellaneous",
+          url: "images/i1bPqBst.jpg",
+          caption: "Amiya Pog."
         },
         {
           id: 4,
-          title: "Coastal Horizon",
-          category: "Photography",
-          url: createPastelPlaceholder("GALLERY IMAGE 04", "#c5dff7"),
+          title: "Meetup with Friends",
+          category: "Personal",
+          url: "images/9gcpaU39.jpg",
           caption: "Calm afternoon waves along the bay."
         },
         {
           id: 5,
-          title: "Network Topology Lab",
-          category: "Projects",
-          url: createPastelPlaceholder("GALLERY IMAGE 05", "#d3e6f9"),
-          caption: "Segmented VLAN switch configuration exercise."
+          title: "Research Meetup",
+          category: "Personal",
+          url: "images/-Pff5CMI.jpg",
+          caption: "Research activty back in Grade 10"
         },
         {
           id: 6,
-          title: "Weekend Coffee & Notes",
-          category: "Balls",
-          url: createPastelPlaceholder("GALLERY IMAGE 06", "#e6f1fc"),
-          caption: "Sketching wireframes before writing HTML and CSS."
+          title: "NP5 Achievement",
+          category: "Gaming",
+          url: "images/Screenshot_2026-11-11-20-52-12-738_com.aniplex.fategrandorder.en.jpg",
+          caption: "4 years journey to NP5 my waifu Castoria"
+        },
+        {
+          id: 7,
+          title: "Mythical Glory",
+          category: "Gaming",
+          url: "images/Screenshot_2026-11-20-10-58-21-972_com.mobile.legends.jpg",
+          caption: "Mythical Glory Achievement"
         }
       ],
 
