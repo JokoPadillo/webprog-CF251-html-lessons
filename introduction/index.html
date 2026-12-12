@@ -37,7 +37,7 @@
           <li><a href="#skills" v-on:click="mobileMenuOpen = false">Skills</a></li>
           <li><a href="#hobbies" v-on:click="mobileMenuOpen = false">Hobbies</a></li>
           <li><a href="#gallery" v-on:click="mobileMenuOpen = false">Gallery</a></li>
-          <li><a href="#resources" v-on:click="mobileMenuOpen = false">Resources</a></li>
+          <li><a href="#" v-on:click.prevent="showCredits = true; mobileMenuOpen = false">Resources</a></li>
           <li><a href="#guestbook" v-on:click="mobileMenuOpen = false">Guestbook</a></li>
         </ul>
       </nav>
@@ -231,45 +231,7 @@
       </section>
 
       <!-- ==================== 6. RESOURCE DOCUMENTATION (Rubric #6 & #12) ==================== -->
-      <section id="resources" class="section-block box-card">
-        <div class="section-header">
-          <h2>Resource Documentation & AI Attribution</h2>
-        </div>
-
-        <div class="resources-grid">
-          <div class="box-card-inner resource-box">
-            <h3>Frameworks & Typography</h3>
-            <ul class="resource-list">
-              <li>
-                <strong>Vue.js 3:</strong> Progressive JavaScript Framework —
-                <a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer">vuejs.org</a>
-              </li>
-              <li>
-                <strong>Google Fonts (Ubuntu Sans Mono):</strong> Typography —
-                <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">fonts.google.com</a>
-              </li>
-              <li>
-                <strong>MDN Web Docs:</strong> CSS Grid & Flexbox specifications —
-                <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">developer.mozilla.org</a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="box-card-inner resource-box">
-            <h3>Media & AI Code Assistance</h3>
-            <ul class="resource-list">
-              <li>
-                <strong>Gallery Images:</strong> Personal photography and custom SVG placeholders created for this project.
-              </li>
-              <li>
-                <strong>AI Assistance Link:</strong>
-                <!-- Replace '#' with your shared AI conversation URL -->
-                <a href="#" target="_blank" rel="noopener noreferrer">Paste Your AI Query & Response Link Here</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      
       <!-- ==================== GUESTBOOK (temporary placeholder) ==================== -->
       <section id="guestbook" class="section-block box-card">
         <div class="section-header">
@@ -307,6 +269,39 @@
             <button type="button" class="btn-primary" v-on:click="nextPhoto">Next →</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div v-show="showCredits" class="lightbox-backdrop" style="display: none"
+       role="dialog" aria-modal="true" aria-label="Resources and AI attribution"
+       v-on:click.self="showCredits = false">
+      <div class="lightbox-box box-card">
+        <div class="lightbox-header-flex">
+          <h2>Resources &amp; AI Attribution</h2>
+          <button type="button" class="btn-secondary" v-on:click="showCredits = false">Close</button>
+        </div>
+      <ul class="resource-list">
+              <li>
+                <strong>Vue.js 3:</strong> Progressive JavaScript Framework —
+                <a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer">vuejs.org</a>
+              </li>
+              <li>
+                <strong>Google Fonts (Ubuntu Sans Mono):</strong> Typography —
+                <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">fonts.google.com</a>
+              </li>
+              <li>
+                <strong>MDN Web Docs:</strong> CSS Grid & Flexbox specifications —
+                <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">developer.mozilla.org</a>
+              </li>
+              <li>
+                <strong>Gallery Images:</strong> Personal photography and custom SVG placeholders created for this project.
+              </li>
+              <li>
+                <strong>AI Assistance Link:</strong>
+                <!-- Replace '#' with your shared AI conversation URL -->
+                <a href="#" target="_blank" rel="noopener noreferrer">Paste Your AI Query & Response Link Here</a>
+              </li>
+      </ul>
       </div>
     </div>
 

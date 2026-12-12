@@ -20,6 +20,7 @@ createApp({
   data() {
     return {
       mobileMenuOpen: false,
+      showCredits: false,
       eduIndex: 0,
       currentYear: new Date().getFullYear(),
 
@@ -216,6 +217,7 @@ createApp({
     },
 
     handleKeydown(event) {
+      if (event.key === "Escape") this.showCredits = false;
       if (this.lightboxIndex === null) return;
       if (event.key === "Escape") this.closeLightbox();
       if (event.key === "ArrowRight") this.nextPhoto();
