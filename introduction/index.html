@@ -63,12 +63,6 @@
             <h2>{{ profile.name }}</h2>
             <p class="subtitle">{{ profile.tagline }}</p>
             <p class="bio-text">{{ profile.bio }}</p>
-
-            <div class="info-chips-flex">
-              <span class="info-chip"><strong>Location:</strong> {{ profile.location }}</span>
-              <span class="info-chip"><strong>Course:</strong> {{ profile.course }}</span>
-              <span class="info-chip"><strong>Email:</strong> <a v-bind:href="'mailto:' + profile.email">{{ profile.email }}</a></span>
-            </div>
           </div>
         </div>
       </section>
