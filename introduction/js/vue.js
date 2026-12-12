@@ -80,24 +80,19 @@ createApp({
       // ====================================================================
       hobbies: [
         {
-          icon: "📷",
-          title: "Photography",
-          description: "Capturing minimalist architecture, skies, and everyday street scenes."
+          icon: "images/headphones.png",
+          title: "Gaming",
+          description: "I mostly play Gacha Games (AK, FGO, UMA, Limbus) and JRPGS (SMT, Trails). "
         },
         {
           icon: "💻",
-          title: "UI Prototyping",
-          description: "Experimenting with clean layouts, typography, and pastel palettes."
+          title: "Reading",
+          description: "Avid enjoyer of Manga's and Japanese Lightnovels"
         },
         {
           icon: "📚",
-          title: "Tech Reading",
-          description: "Following cybersecurity write-ups and modern web standards."
-        },
-        {
-          icon: "🎧",
-          title: "Lo-Fi & Gaming",
-          description: "Unwinding with relaxing playlists and strategy games."
+          title: "Listening to Music",
+          description: "Fond of Jazz, Lofi, and Techno themes"
         }
       ],
 
