@@ -195,26 +195,8 @@
               placeholder="Search captions..."
               aria-label="Search gallery captions"
               class="search-input">
-            <button
-              type="button"
-              class="btn-secondary"
-              v-on:click="showAddForm = !showAddForm">
-              {{ showAddForm ? 'Cancel' : '+ Add Photo' }}
-            </button>
           </div>
         </div>
-
-        <!-- Quick Add Gallery Item Form (Live Vue Reactivity) -->
-        <form v-if="showAddForm" v-on:submit.prevent="addGalleryItem" class="add-photo-form box-card-inner">
-          <h3>Add a New Gallery Item</h3>
-          <div class="form-grid">
-            <input type="text" v-model.trim="newPhoto.title" placeholder="Image Title (e.g., Campus Sunset)" required>
-            <input type="text" v-model.trim="newPhoto.category" placeholder="Category (e.g., Photography)" required>
-            <input type="text" v-model.trim="newPhoto.url" placeholder="Image path or URL (e.g., images/pic5.jpg)" required>
-            <input type="text" v-model.trim="newPhoto.caption" placeholder="Short description" required>
-          </div>
-          <button type="submit" class="btn-primary">Add to Gallery</button>
-        </form>
 
         <!-- Gallery Grid -->
         <p v-if="filteredGallery.length === 0" class="empty-state">
