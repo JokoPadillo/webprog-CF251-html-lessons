@@ -542,3 +542,11 @@ body { font-size: 1.05rem; }
 .comment { margin-top: 0.75rem; overflow-wrap: anywhere; }
 .comment p { margin: 0.25rem 0 0; white-space: pre-line; }
 .social-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0; }
+
+.box-card-inner {
+  box-shadow: 4px 4px 0 rgba(27, 49, 71, 0.25);
+}
+
+.skill-card {
+  box-shadow: 0 4px 10px rgba(27, 49, 71, 0.3);
+}
