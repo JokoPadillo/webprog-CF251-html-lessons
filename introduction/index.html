@@ -70,7 +70,7 @@
       <!-- EASY EDIT: Update or add <tr> rows inside <tbody> for your schools -->
       <section id="education" class="section-block box-card">
         <div class="section-header">
-          <h2>Education Background</h2>
+          <h2>Education</h2>
         </div>
 
         <div class="table-wrapper">
@@ -85,30 +85,42 @@
             </thead>
             <tbody>
               <tr v-show="eduIndex === 0">
-                <td><strong>Bachelor of Science in Information Technology</strong></td>
-                <td>Your University Name</td>
-                <td>2024 – Present</td>
-                <td>Dean's Lister, Web Development & Networking Track</td>
+                <td><strong>BSCS Specialized in Cybersecurity & Forensics</strong></td>
+                <td>Asia Pacific College</td>
+                <td>2025 – Present</td>
+                <td>Barely surviving</td>
               </tr>
               <tr v-show="eduIndex === 1">
-                <td><strong>Senior High School (STEM / ICT)</strong></td>
-                <td>Your Senior High School</td>
-                <td>2022 – 2024</td>
-                <td>With High Honors, Programming Club Member</td>
+                <td><strong>STEM - IT</strong></td>
+                <td>Asia Pacific College</td>
+                <td>2023 – 2024</td>
+                <td>Chillest 2 years of my life</td>
               </tr>
               <tr v-show="eduIndex === 2">
                 <td><strong>Junior High School</strong></td>
-                <td>Your High School</td>
-                <td>2018 – 2022</td>
-                <td>Academic Excellence Awardee</td>
+                <td>Naga City Science High School</td>
+                <td>2019 – 2022</td>
+                <td>Almost failed multiple times</td>
+              </tr>
+              <tr v-show="eduIndex === 3">
+                <td><strong>Grade School</strong></td>
+                <td>Naga Parochial School</td>
+                <td>2016 – 2018</td>
+                <td>Holy Arc</td>
+              </tr>
+              <tr v-show="eduIndex === 4">
+                <td><strong>Grade School</strong></td>
+                <td>Naga Central School 1</td>
+                <td>2013 – 2015</td>
+                <td>Unhinge Arc</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="edu-controls">
-          <button type="button" class="btn-primary" v-on:click="eduIndex = (eduIndex + 2) % 3">← Prev</button>
-          <span>{{ eduIndex + 1 }} / 3</span>
-          <button type="button" class="btn-primary" v-on:click="eduIndex = (eduIndex + 1) % 3">Next →</button>
+          <button type="button" class="btn-primary" v-on:click="eduIndex = (eduIndex + 4) % 5">← Prev</button>
+          <span>{{ eduIndex + 1 }} / 5</span>
+          <button type="button" class="btn-primary" v-on:click="eduIndex = (eduIndex + 1) % 5">Next →</button>
         </div>
       </section>
 
