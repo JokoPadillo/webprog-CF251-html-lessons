@@ -63,21 +63,15 @@
 }
 
 /* Featured skill: the first item in the skills array */
-.skill-card:first-child {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-@media (max-width: 900px) {
-  .skill-card:first-child { grid-row: auto; }
-  .skill-card:last-child { grid-column: span 2; }
+.skills-grid {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 @media (max-width: 600px) {
-  .skill-card:first-child,
-  .skill-card:last-child { grid-column: auto; }
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
 }
-
 
 /* Gallery as a sideways-scrolling picture strip */
 .gallery-grid {
