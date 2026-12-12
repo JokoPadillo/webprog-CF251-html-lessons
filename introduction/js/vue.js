@@ -20,8 +20,6 @@ createApp({
   data() {
     return {
       mobileMenuOpen: false,
-      navName: "Joko",
-      navAvatar: "https://i.pinimg.com/originals/34/c7/e7/34c7e74291f5a4ca4c4b1587709b188c.gif",
       showCredits: false,
       eduIndex: 0,
       currentYear: new Date().getFullYear(),
@@ -29,6 +27,9 @@ createApp({
       // ====================================================================
       // 1. EDIT YOUR PROFILE DETAILS HERE
       // ====================================================================
+      navName: "Joko",
+      navAvatar: "https://i.pinimg.com/originals/34/c7/e7/34c7e74291f5a4ca4c4b1587709b188c.gif",
+
       profile: {
         name: "Josephus Kobe Z. Padillo",
         tagline: "BSCS Specialized in Cybersecurity & Forensics",
@@ -151,7 +152,11 @@ createApp({
         category: "",
         url: "",
         caption: ""
-      }
+      },
+
+      comments: [],
+      newComment: { name: "", message: "" },
+
     };
   },
 
@@ -224,6 +229,15 @@ createApp({
       if (event.key === "Escape") this.closeLightbox();
       if (event.key === "ArrowRight") this.nextPhoto();
       if (event.key === "ArrowLeft") this.prevPhoto();
+    },
+
+    addComment() {
+      if (!this.newComment.message) return;
+      this.comments.unshift({
+        name: this.newComment.name || "Anonymous",
+        message: this.newComment.message
+      });
+      this.newComment = { name: "", message: "" };
     }
   },
 

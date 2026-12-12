@@ -534,3 +534,15 @@ body { font-size: 1.05rem; }
   font-size: 1.8rem;
   color: var(--text-main);
 }
+
+.guestbook-form { display: grid; gap: 0.6rem; }
+.guestbook-form input,
+.guestbook-form textarea {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border-color);
+}
+.guestbook-form button { justify-self: start; }
+.comment { margin-top: 0.75rem; overflow-wrap: anywhere; }
+.comment p { margin: 0.25rem 0 0; white-space: pre-line; }
+.social-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0; }

@@ -226,9 +226,23 @@
         <div class="section-header">
           <h2>Guestbook</h2>
         </div>
-        <div class="box-card-inner guestbook-placeholder">
-          <p>A survey, comments or guestbook is coming soon.</p>
+        <form class="guestbook-form" v-on:submit.prevent="addComment">
+          <input type="text" v-model.trim="newComment.name" placeholder="Your name (optional)" aria-label="Your name">
+          <textarea v-model.trim="newComment.message" placeholder="Leave a comment" aria-label="Comment" rows="3" required></textarea>
+          <button type="submit" class="btn-primary">Post</button>
+        </form>
+
+        <div v-for="(comment, i) in comments" v-bind:key="comments.length - i" class="box-card-inner comment">
+          <strong>{{ comment.name }}</strong>
+          <p>{{ comment.message }}</p>
         </div>
+
+        <p class="social-links">
+          Find me:
+          <a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.facebook.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.linkedin.com/in/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
       </section>
     </main>
 
