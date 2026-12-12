@@ -173,9 +173,7 @@ createApp({
       return this.galleryItems.filter((item) => {
         const matchesCategory =
           this.selectedCategory === "All" || item.category === this.selectedCategory;
-        const matchesSearch =
-          item.title.toLowerCase().includes(query) ||
-          item.caption.toLowerCase().includes(query);
+        const matchesSearch = item.title.toLowerCase().includes(query);
         return matchesCategory && matchesSearch;
       });
     },
