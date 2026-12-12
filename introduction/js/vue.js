@@ -30,7 +30,6 @@ createApp({
         name: "Josephus Kobe Z. Padillo",
         tagline: "BSCS Specialized in Cybersecurity & Forensics",
         bio: "Currently a second year CS student. Hopefully my future looks bright"
-        avatar: "images/Joko.jpg"
       },
 
       // ====================================================================
