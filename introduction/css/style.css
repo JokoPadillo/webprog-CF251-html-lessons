@@ -515,3 +515,11 @@ body { font-size: 1.05rem; }
   font-size: 30px;
   color: #4c518a;
 }
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .hobby-card:last-child {
+    grid-column: span 2;
+    justify-self: center;
+    width: calc(50% - 0.625rem);
+  }
+}
