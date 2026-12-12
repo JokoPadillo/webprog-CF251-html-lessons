@@ -33,7 +33,7 @@ createApp({
         location: "Your City, Country",
         course: "BS Information Technology",
         email: "your.email@example.com",
-        avatar: "/images/Joko.jpg"
+        avatar: "images/Joko.jpg"
       },
 
       // ====================================================================

@@ -238,22 +238,6 @@ h3 {
   font-weight: 700;
 }
 
-#education { display: flex; flex-direction: column; }
-#education .table-wrapper { min-height: 15rem; }
-#education tbody tr { animation: slide-in 0.3s ease; }
-
-.edu-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 1rem;
-}
-
-@keyframes slide-in {
-  from { opacity: 0; transform: translateX(20px); }
-}
-
 /* ==========================================================================
    Skills, Hobbies & Badges
    ========================================================================== */
@@ -510,3 +494,19 @@ body { font-size: 1.05rem; }
 }
 
 .section-block { scroll-margin-top: 6.5rem; }
+
+#education { display: flex; flex-direction: column; }
+#education .table-wrapper { min-height: 15rem; }
+#education tbody tr { animation: slide-in 0.3s ease; }
+
+.edu-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(20px); }
+}
