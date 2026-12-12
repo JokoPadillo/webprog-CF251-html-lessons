@@ -203,13 +203,6 @@ h3 {
   margin-top: 0;
 }
 
-.info-chip {
-  background-color: var(--bg-card-alt);
-  border: 1px solid var(--border-color);
-  padding: 0.35rem 0.75rem;
-  font-size: 0.9rem;
-}
-
 /* ==========================================================================
    Table Styling (Rubric #3: table color scheme & borders)
    ========================================================================== */

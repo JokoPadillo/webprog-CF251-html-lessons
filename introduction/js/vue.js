@@ -26,12 +26,9 @@ createApp({
       // 1. EDIT YOUR PROFILE DETAILS HERE
       // ====================================================================
       profile: {
-        name: "Your Full Name",
-        tagline: "Information Technology Student & Web Developer",
-        bio: "Welcome to my personal portfolio. I enjoy designing clean, structured web interfaces, exploring computer networking, and building practical software projects.",
-        location: "Your City, Country",
-        course: "BS Information Technology",
-        email: "your.email@example.com",
+        name: "Josephus Kobe Z. Padillo",
+        tagline: "Student of Sir Jose Eugenio in WEBPROG",
+        bio: "This personal website of mine is for my MIDTERM submission, pls be kind >_<",
         avatar: createPastelPlaceholder("YOUR PHOTO", "#d6e8fa")
       },
 
