@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
   <!-- Required Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/css-grid.css">
@@ -138,7 +139,10 @@
             v-bind:key="skill.name"
             class="box-card-inner skill-card">
             <div class="skill-top-flex">
-              <h3>{{ skill.name }}</h3>
+              <div class="skill-title">
+                <i v-bind:class="skill.icon" aria-hidden="true"></i>
+                <h3>{{ skill.name }}</h3>
+              </div>
               <span class="badge">{{ skill.level }}</span>
             </div>
             <p>{{ skill.description }}</p>
@@ -172,7 +176,7 @@
       <!-- EASY EDIT: Modify the 'galleryItems' array inside vue.js -->
       <section id="gallery" class="section-block box-card">
         <div class="section-header">
-          <h2>Interactive Gallery</h2>
+          <h2>Pictures</h2>
         </div>
 
         <!-- Vue Filter & Search Controls (Flexbox) -->

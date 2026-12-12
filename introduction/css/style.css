@@ -523,3 +523,14 @@ body { font-size: 1.05rem; }
     width: calc(50% - 0.625rem);
   }
 }
+
+.skill-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.skill-title i {
+  font-size: 1.8rem;
+  color: var(--text-main);
+}

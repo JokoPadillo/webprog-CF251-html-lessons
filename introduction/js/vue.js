@@ -39,39 +39,31 @@ createApp({
       skills: [
         {
           name: "HTML",
-          level: "Advanced",
-          percent: 90,
+          icon: "devicon-html5-plain",
+          level: "Average",
+          percent: 20,
           description: "Page structure and semantic markup."
         },
         {
           name: "CSS",
-          level: "Advanced",
-          percent: 88,
+          icon: "devicon-css3-plain",
+          level: "Average",
+          percent: 20,
           description: "Layouts with Grid and Flexbox."
         },
         {
           name: "JavaScript",
-          level: "Intermediate",
-          percent: 78,
+          icon: "devicon-javascript-plain",
+          level: "Average",
+          percent: 20,
           description: "Interactive features with Vue."
         },
         {
           name: "Python",
-          level: "Intermediate",
-          percent: 75,
+          icon: "devicon-python-plain",
+          level: "Average",
+          percent: 20,
           description: "Scripting and problem-solving."
-        },
-        {
-          name: "SQL",
-          level: "Intermediate",
-          percent: 80,
-          description: "Database queries and schemas."
-        },
-        {
-          name: "Another language",
-          level: "Learning",
-          percent: 40,
-          description: "Replace with a language you know."
         }
       ],
 
