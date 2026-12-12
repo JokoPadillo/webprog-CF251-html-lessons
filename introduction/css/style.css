@@ -238,12 +238,20 @@ h3 {
   font-weight: 700;
 }
 
-.pastel-table tbody tr:nth-child(even) {
-  background-color: var(--bg-card-alt);
+#education { display: flex; flex-direction: column; }
+#education .table-wrapper { min-height: 15rem; }
+#education tbody tr { animation: slide-in 0.3s ease; }
+
+.edu-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
-.pastel-table tbody tr:hover {
-  background-color: #d6e8fa;
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(20px); }
 }
 
 /* ==========================================================================

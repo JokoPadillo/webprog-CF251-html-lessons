@@ -20,6 +20,7 @@ createApp({
   data() {
     return {
       mobileMenuOpen: false,
+      eduIndex: 0,
       currentYear: new Date().getFullYear(),
 
       // ====================================================================
