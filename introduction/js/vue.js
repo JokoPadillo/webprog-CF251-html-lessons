@@ -27,9 +27,9 @@ createApp({
       // ====================================================================
       profile: {
         name: "Josephus Kobe Z. Padillo",
-        tagline: "Student of Sir Jose Eugenio in WEBPROG",
-        bio: "This personal website of mine is for my MIDTERM submission, pls be kind >_<",
-        avatar: createPastelPlaceholder("YOUR PHOTO", "#d6e8fa")
+        tagline: "BSCS Specialized in Cybersecurity & Forensics",
+        bio: "Currently a second year CS student. Hopefully my future looks bright",
+        avatar: "images/Joko.jpg"
       },
 
       // ====================================================================
