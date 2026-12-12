@@ -20,6 +20,8 @@ createApp({
   data() {
     return {
       mobileMenuOpen: false,
+      navName: "Joko",
+      navAvatar: "https://i.pinimg.com/originals/34/c7/e7/34c7e74291f5a4ca4c4b1587709b188c.gif",
       showCredits: false,
       eduIndex: 0,
       currentYear: new Date().getFullYear(),
