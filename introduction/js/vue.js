@@ -109,7 +109,7 @@ createApp({
           title: "Meetup with Friends",
           category: "Personal",
           url: "images/9gcpaU39.jpg",
-          caption: "Calm afternoon waves along the bay."
+          caption: "Meetup with my two bestfriends Daphne and Mia"
         },
         {
           id: 5,
