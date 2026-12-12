@@ -136,7 +136,7 @@ createApp({
         {
           id: 6,
           title: "Weekend Coffee & Notes",
-          category: "Workspace",
+          category: "Balls",
           url: createPastelPlaceholder("GALLERY IMAGE 06", "#e6f1fc"),
           caption: "Sketching wireframes before writing HTML and CSS."
         }
