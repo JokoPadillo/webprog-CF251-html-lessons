@@ -32,7 +32,7 @@ createApp({
         location: "Your City, Country",
         course: "BS Information Technology",
         email: "your.email@example.com",
-        avatar: createPastelPlaceholder("YOUR PHOTO", "#d6e8fa")
+        avatar: "images/Joko.jpg"
       },
 
       // ====================================================================
