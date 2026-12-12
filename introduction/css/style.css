@@ -1,176 +1,503 @@
-@font-face {
-  font-family: "JuliaMono";
-  src: url("https://cdn.jsdelivr.net/gh/cormullion/juliamono@master/webfonts/JuliaMono-Regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
+/* ==========================================================================
+   styles.css — Pastel Blue Color Scheme, Typography, Boxy Containers & Tables
+   ========================================================================== */
+
+:root {
+  --bg-page: #f0f6fc;         /* Soft Ice Pastel Blue */
+  --bg-card: #ffffff;         /* Crisp White Box Surface */
+  --bg-card-alt: #e4effa;     /* Light Powder Blue Inner Box */
+  --pastel-primary: #7fb3e6;  /* Pastel Sky Blue Accent */
+  --pastel-hover: #5c9ad6;    /* Medium Pastel Blue Hover */
+  --border-color: #8bb8e8;    /* Distinct Boxy Border */
+  --shadow-color: #bfd9f2;    /* Hard Boxy Drop Shadow */
+  --text-main: #1b365d;       /* Deep Slate Navy (High Contrast) */
+  --text-muted: #4a6b8c;      /* Muted Steel Blue */
+  --link-default: #2563a6;    /* Standard Link Blue */
+  --link-visited: #4c518a;    /* Visited Link Indigo-Blue */
+  --link-active: #14365d;     /* Active Link Deep Navy */
 }
 
-* { box-sizing: border-box; }
+/* Smooth scrolling & Box Sizing Reset */
+html {
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
 
 body {
-  font-family: "JuliaMono", monospace;
-  font-size: 1rem;
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
   line-height: 1.6;
-  color: #f7fafc;
-  background-color: #315f84;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Container */
+.container {
+  width: 92%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.main-content {
+  padding: 2rem 0 3rem;
+}
+
+/* ==========================================================================
+   Link States (Rubric #3: link, visited link, active link)
+   ========================================================================== */
+a:link {
+  color: var(--link-default);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+a:hover {
+  color: var(--pastel-hover);
+}
+
+a:active {
+  color: var(--link-active);
+  background-color: var(--bg-card-alt);
+}
+
+/* ==========================================================================
+   Boxy Container Aesthetic
+   ========================================================================== */
+.box-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  box-shadow: 6px 6px 0 var(--shadow-color);
+  border-radius: 2px;
+  padding: 1.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.box-card-inner {
+  background-color: var(--bg-card-alt);
+  border: 2px solid var(--border-color);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  border-radius: 2px;
+  padding: 1.25rem;
+}
+
+/* Section Headings */
+.section-header {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  padding: 0.15rem 0.5rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+}
+
+h1, h2, h3 {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--text-main);
+  line-height: 1.25;
 }
 
 h1 {
-  font-family: inherit;
-  font-weight: 400;
-  font-size: 1.6rem;
-  line-height: 1.25;
-  margin: 0 0 1.25rem;
+  font-size: 1.85rem;
 }
 
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 0 20px;
-  font-size: 1.15rem;
-  letter-spacing: 0.02em;
-  border-bottom: 1px solid #aac5d9;
-  margin-bottom: 8px;
+h2 {
+  font-size: 1.55rem;
 }
 
-header p, dl, ul, ol { margin: 0; }
+h3 {
+  font-size: 1.1rem;
+}
 
-.avatar {
-  display: flex;
-  flex: 0 0 48px;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: #aac5d9;
-  color: #193247;
-  object-fit: cover;
-  font-size: 1rem;
+/* ==========================================================================
+   Navigation Bar Visuals
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-card);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.brand-logo:link,
+.brand-logo:visited {
+  font-family: "Space Mono", monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-main);
+  background-color: var(--bg-card-alt);
+  border: 2px solid var(--border-color);
+  padding: 0.35rem 0.75rem;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a:link,
+.nav-links a:visited {
+  text-decoration: none;
+  color: var(--text-main);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.85rem;
+  border: 2px solid transparent;
+  display: block;
 }
 
-.AboutMe, .Gallery, .Gambling { border: 3px solid white; }
-
-.AboutMe {
-  padding: 32px;
-  background-color: #dcebf5;
-  color: #193247;
+.nav-links a:hover,
+.nav-links a:focus {
+  background-color: var(--bg-card-alt);
+  border-color: var(--border-color);
 }
 
-.Gallery {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-  background-color: #e4e9eb;
-  color: #193247;
+.nav-links a:active {
+  background-color: var(--pastel-primary);
+  color: #ffffff;
 }
 
-.Gambling {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background-color: #aac5d9;
+/* ==========================================================================
+   About Section Elements
+   ========================================================================== */
+.profile-frame {
+  padding: 0.5rem;
+  flex-shrink: 0;
 }
 
-#app {
-  width: 100%;
-  max-width: 32rem;
-  padding: 24px;
-  color: #193247;
-  text-align: center;
-  background-color: #dcebf5;
-  border: 2px solid white;
-  border-radius: 8px;
-  box-shadow: 0 12px 24px rgba(25, 50, 71, 0.2);
+.profile-img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border: 2px solid var(--border-color);
 }
 
-#app p {
-  margin: 0 0 16px;
-  overflow-wrap: anywhere;
+.subtitle {
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0;
 }
 
-#generate-luck {
-  color: #f7fafc;
-  background-color: #315f84;
-  border-color: #315f84;
+.info-chip {
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
 }
 
-#generate-luck:hover,
-#generate-luck:focus-visible {
-  color: #f7fafc;
-  background-color: #193247;
-  border-color: #193247;
+/* ==========================================================================
+   Table Styling (Rubric #3: table color scheme & borders)
+   ========================================================================== */
+.table-wrapper {
+  overflow-x: auto;
 }
 
-table {
+.pastel-table {
   width: 100%;
   border-collapse: collapse;
-  table-layout: fixed;
-  background: transparent;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
 }
 
-th, td {
-  padding: 14px 8px;
+.pastel-table th,
+.pastel-table td {
+  border: 2px solid var(--border-color);
+  padding: 0.85rem 1rem;
   text-align: left;
-  vertical-align: top;
-  border: 0;
-  border-bottom: 1px solid #315f84;
-  overflow-wrap: anywhere;
 }
 
-.AboutMe .table > :not(caption) > * > * {
-  padding: 14px 8px;
-  color: inherit;
-  background-color: transparent;
-  border-bottom: 1px solid #315f84;
+.pastel-table thead th {
+  background-color: var(--pastel-primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.pastel-table tbody tr:nth-child(even) {
+  background-color: var(--bg-card-alt);
+}
+
+.pastel-table tbody tr:hover {
+  background-color: #d6e8fa;
+}
+
+/* ==========================================================================
+   Skills, Hobbies & Badges
+   ========================================================================== */
+.badge {
+  font-family: "Space Mono", monospace;
+  font-size: 0.75rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 0.15rem 0.5rem;
+  color: var(--text-main);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  margin-top: 0.75rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--pastel-primary);
+}
+
+.hobby-icon {
+  font-size: 1.65rem;
+  display: inline-block;
+  margin-bottom: 0.35rem;
+}
+
+/* ==========================================================================
+   Buttons, Inputs & Gallery Cards
+   ========================================================================== */
+.filter-btn,
+.btn-primary,
+.btn-secondary,
+.menu-toggle {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--border-color);
+  border-radius: 2px;
+  cursor: pointer;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+}
+
+.filter-btn:hover,
+.btn-secondary:hover,
+.menu-toggle:hover {
+  background-color: var(--bg-card-alt);
+}
+
+.filter-btn.active,
+.btn-primary {
+  background-color: var(--pastel-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--pastel-hover);
+}
+
+.search-input,
+.add-photo-form input {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.75rem;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+}
+
+.add-photo-form {
+  margin-bottom: 1.5rem;
+}
+
+.gallery-card {
+  margin: 0;
+  padding: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.gallery-card:hover,
+.gallery-card:focus {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--pastel-primary);
+}
+
+.gallery-img-wrap {
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-card);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-caption {
+  margin-top: 0.75rem;
+}
+
+.gallery-caption p {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Lightbox Modal & Footer
+   ========================================================================== */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(27, 54, 93, 0.7);
+  z-index: 200;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.lightbox-box {
+  max-width: 720px;
+  margin: 2rem auto;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  background-color: var(--bg-card-alt);
+  border: 2px solid var(--border-color);
+  margin: 1rem 0;
+}
+
+.resource-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.resource-list li {
+  margin-bottom: 0.5rem;
+}
+
+.site-footer {
+  background-color: var(--bg-card);
+  border-top: 2px solid var(--border-color);
+  padding: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Device-style boxes
+   ========================================================================== */
+.box-card { position: relative; }
+
+/* Faceplate bar with three square port lights */
+.box-card::before {
+  content: "";
+  display: block;
+  height: 1.6rem;
+  margin: -1.75rem -1.75rem 1.25rem;
+  border-bottom: 2px solid var(--border-color);
+  background:
+    linear-gradient(var(--text-main) 0 0) 0.75rem center / 8px 8px no-repeat,
+    linear-gradient(var(--pastel-primary) 0 0) 1.6rem center / 8px 8px no-repeat,
+    linear-gradient(var(--bg-card) 0 0) 2.45rem center / 8px 8px no-repeat,
+    var(--bg-card-alt);
+}
+
+/* Cable linking each section to the one above */
+.section-block + .section-block::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 2.5rem;
+  width: 2px;
+  height: calc(2.25rem + 2px);
+  background-color: var(--border-color);
+}
+
+/* Lighter inner boxes; only clickable cards keep the heavy edge and shadow */
+.box-card-inner {
+  border-width: 1px;
   box-shadow: none;
 }
 
-.AboutMe .table > tbody > tr:last-child > * { border-bottom: 0; }
-th { width: 34%; }
-th, dt { font-weight: 600; }
-ul, ol { padding-left: 1.2rem; }
-dd { margin: 0 0 6px; }
-
-.collage img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  object-fit: cover;
-  border-radius: 8px;
+.gallery-card {
+  border-width: 2px;
+  box-shadow: 3px 3px 0 var(--shadow-color);
 }
 
-.navbar {
-  margin-top: 8px;
-  padding: 16px 24px;
-  background-color: #aac5d9;
-  border: 7px solid white;
+
+/* ==========================================================================
+   Steel-blue theme
+   ========================================================================== */
+:root {
+  --bg-page: #315e83;
+  --bg-card: #dcebf6;
+  --bg-card-alt: #a9c4da;
+  --pastel-primary: #315e83;
+  --pastel-hover: #24486a;
+  --border-color: #56799a;
+  --text-main: #1b3147;
+  --text-muted: #27425c;
+  --link-default: #123f68;
+  --link-visited: #3b356f;
+}
+
+body, .section-tag, .badge { font-family: "Ubuntu Sans Mono", monospace; }
+body { font-size: 1.05rem; }
+
+.box-card { border: 3px solid #fff; box-shadow: none; }
+.section-block + .section-block::after { background-color: #fff; }
+
+.site-header { background-color: var(--bg-page); border-bottom: 1px solid var(--bg-card-alt); }
+
+.brand-logo:link,
+.brand-logo:visited {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.6rem;
+  font-family: inherit;
+  color: #fff;
+  background: none;
+  border: 0;
+  padding: 0;
 }
 
-.navbar p { margin: 0 12px 0 0; }
+.brand-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 
-.navbar a {
-  padding: 8px 16px;
-  color: #193247;
-  text-decoration: none;
-  border-radius: 999px;
-  transition: background-color 0.15s;
+.nav-links a:link,
+.nav-links a:visited,
+.menu-toggle { color: #fff; }
+.menu-toggle { background: none; border-color: #fff; }
+.nav-links a:hover,
+.nav-links a:focus,
+.menu-toggle:hover { background-color: var(--bg-card); color: var(--text-main); }
+
+.site-footer { background-color: var(--bg-page); border-top: 1px solid var(--bg-card-alt); color: #fff; }
+.site-footer a:link,
+.site-footer a:visited { color: #fff; }
+
+.guestbook-placeholder {
+  border-style: dashed;
+  text-align: center;
+  padding: 2.5rem 1rem;
 }
 
-.navbar a:hover, .navbar a:focus-visible { background-color: #f7fafc; }
-
-a:focus-visible {
-  outline: 2px solid #193247;
-  outline-offset: 2px;
-}
-
-@media (max-width: 800px) {
-  .AboutMe { padding: 20px; }
-}
+.section-block { scroll-margin-top: 6.5rem; }

@@ -1,30 +1,110 @@
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  margin: 0;
-  padding: 32px;
-}
+/* ==========================================================================
+   css-flexbox.css — Flexbox Alignment & Responsive Navigation
+   ========================================================================== */
 
+/* Primary Navigation Bar */
 .navbar {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  flex: 0 0 auto;
-}
-
-.navbar a {
-  flex: 0 1 auto;
-}
-
-.collage div {
-  display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  gap: 1rem;
 }
 
-@media (max-width: 800px) {
-  body {
-    padding: 16px;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* About Me Hero Row */
+.hero-flex {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.about-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.info-chips-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+/* Card Header Rows */
+.skill-top-flex,
+.caption-top-flex,
+.lightbox-header-flex,
+.lightbox-footer-flex,
+.footer-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Gallery Filter Toolbar */
+.gallery-toolbar-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-buttons-flex,
+.gallery-actions-flex,
+.lightbox-nav-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Responsive Flexbox Adjustments (Mobile Navigation & Stacking)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 2px solid var(--border-color);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .hero-flex {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lightbox-footer-flex,
+  .footer-flex {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

@@ -3,105 +3,328 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About Joko Padillo">
-  <meta name="keywords" content="Personal Details">
-  <meta name="author" content="Joko Padillo">
-  <title>About Me - Joko Padillo</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Personal Portfolio | Pastel Blue Edition</title>
+  <!-- Google Fonts: Ubuntu Sans Mono for a boxy, device-like look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Required Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/css-grid.css">
   <link rel="stylesheet" href="css/css-flexbox.css">
-  <link rel="stylesheet" href="css/css-grid.css?version=0.2">
 </head>
+<body>
+  <div id="app">
+    <!-- ==================== NAVIGATION BAR (Flexbox) ==================== -->
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Primary Navigation">
+        <a href="#about" class="brand-logo"><img v-bind:src="profile.avatar" alt="" class="brand-avatar">{{ profile.name }}</a>
 
-<body class="d-flex flex-column min-vh-100">
-  <header class="d-flex align-items-center justify-content-between">
-    <p><strong>Joko Padillo</strong></p>
-    <img class="avatar" src="https://i.pinimg.com/originals/34/c7/e7/34c7e74291f5a4ca4c4b1587709b188c.gif" alt="Joko Padillo avatar">
-  </header>
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          type="button"
+          class="menu-toggle"
+          v-on:click="mobileMenuOpen = !mobileMenuOpen"
+          v-bind:aria-expanded="mobileMenuOpen.toString()"
+          aria-controls="nav-menu">
+          {{ mobileMenuOpen ? 'Close' : 'Menu' }}
+        </button>
 
-  <main class="container-fluid d-flex px-0 py-4 flex-grow-1">
-    <div class="grid-container d-grid gap-4 w-100">
-      <section class="AboutMe card rounded-0">
-        <h1>About Me: Joko Padillo</h1>
-        <table class="table mb-0">
-          <tr>
-            <th>Education</th>
-            <td>Currently in College</td>
-          </tr>
-          <tr>
-            <th>Course</th>
-            <td>BSCS with Specialization in Cybersecurity &amp; Forensics</td>
-          </tr>
-          <tr>
-            <th>IT experience</th>
-            <td>
-              <dl>
-                <dt>Java</dt>
-                <dd>Passable enough</dd>
-                <dt>Python</dt>
-                <dd>Passable enough</dd>
-              </dl>
-            </td>
-          </tr>
-          <tr>
-            <th>Hobbies &amp; Interests</th>
-            <td>
-              <ul>
-                <li>Gaming</li>
-                <li>Reading</li>
-                <li>Listening to Music</li>
-              </ul>
-            </td>
-          </tr>
-          <tr>
-            <th>Goals In Life / Dream</th>
-            <td>
-              <ol>
-                <li>Get Rich</li>
-                <li>Afford to buy games/figurines</li>
-                <li>Live comfortably</li>
-              </ol>
-            </td>
-          </tr>
-        </table>
+        <ul id="nav-menu" class="nav-links" v-bind:class="{ 'is-open': mobileMenuOpen }">
+          <li><a href="#about" v-on:click="mobileMenuOpen = false">About Me</a></li>
+          <li><a href="#education" v-on:click="mobileMenuOpen = false">Education</a></li>
+          <li><a href="#skills" v-on:click="mobileMenuOpen = false">Skills</a></li>
+          <li><a href="#hobbies" v-on:click="mobileMenuOpen = false">Hobbies</a></li>
+          <li><a href="#gallery" v-on:click="mobileMenuOpen = false">Gallery</a></li>
+          <li><a href="#resources" v-on:click="mobileMenuOpen = false">Resources</a></li>
+          <li><a href="#guestbook" v-on:click="mobileMenuOpen = false">Guestbook</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container main-content">
+      <!-- ==================== 1. ABOUT ME SECTION ==================== -->
+      <!-- EASY EDIT: Update your name, role, bio, and profile picture below -->
+      <section id="about" class="section-block box-card">
+        <div class="section-header">
+          <h1>About Me</h1>
+        </div>
+
+        <div class="hero-flex">
+          <div class="profile-frame box-card-inner">
+            <!-- Replace src with 'images/your-photo.jpg' -->
+            <img
+              v-bind:src="profile.avatar"
+              v-bind:alt="profile.name + ' portrait'"
+              class="profile-img">
+          </div>
+
+          <div class="about-details">
+            <h2>{{ profile.name }}</h2>
+            <p class="subtitle">{{ profile.tagline }}</p>
+            <p class="bio-text">{{ profile.bio }}</p>
+
+            <div class="info-chips-flex">
+              <span class="info-chip"><strong>Location:</strong> {{ profile.location }}</span>
+              <span class="info-chip"><strong>Course:</strong> {{ profile.course }}</span>
+              <span class="info-chip"><strong>Email:</strong> <a v-bind:href="'mailto:' + profile.email">{{ profile.email }}</a></span>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <div class="Gambling card rounded-0">
-        <div id="app">
-          <p id="luck-message" aria-live="polite">Ready to test your fortune?</p>
-          <button class="btn btn-light" id="generate-luck" type="button">
-            <b>Try it!</b>
-          </button>
+      <!-- ==================== 2. EDUCATION BACKGROUND SECTION ==================== -->
+      <!-- EASY EDIT: Update or add <tr> rows inside <tbody> for your schools -->
+      <section id="education" class="section-block box-card">
+        <div class="section-header">
+          <h2>Education Background</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="pastel-table">
+            <thead>
+              <tr>
+                <th>Level / Degree</th>
+                <th>Institution</th>
+                <th>Years Attended</th>
+                <th>Highlights / Honors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bachelor of Science in Information Technology</strong></td>
+                <td>Your University Name</td>
+                <td>2024 – Present</td>
+                <td>Dean's Lister, Web Development & Networking Track</td>
+              </tr>
+              <tr>
+                <td><strong>Senior High School (STEM / ICT)</strong></td>
+                <td>Your Senior High School</td>
+                <td>2022 – 2024</td>
+                <td>With High Honors, Programming Club Member</td>
+              </tr>
+              <tr>
+                <td><strong>Junior High School</strong></td>
+                <td>Your High School</td>
+                <td>2018 – 2022</td>
+                <td>Academic Excellence Awardee</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 3. SKILLS SECTION (CSS Grid + Vue) ==================== -->
+      <!-- EASY EDIT: Modify the 'skills' array inside vue.js -->
+      <section id="skills" class="section-block box-card">
+        <div class="section-header">
+          <h2>Coding Languages</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article
+            v-for="skill in skills"
+            v-bind:key="skill.name"
+            class="box-card-inner skill-card">
+            <div class="skill-top-flex">
+              <h3>{{ skill.name }}</h3>
+              <span class="badge">{{ skill.level }}</span>
+            </div>
+            <p>{{ skill.description }}</p>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" v-bind:style="{ width: skill.percent + '%' }"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 4. HOBBIES SECTION (CSS Grid + Vue) ==================== -->
+      <!-- EASY EDIT: Modify the 'hobbies' array inside vue.js -->
+      <section id="hobbies" class="section-block box-card">
+        <div class="section-header">
+          <h2>Hobbies & Pastimes</h2>
+        </div>
+
+        <div class="hobbies-grid">
+          <article
+            v-for="hobby in hobbies"
+            v-bind:key="hobby.title"
+            class="box-card-inner hobby-card">
+            <span class="hobby-icon" aria-hidden="true">{{ hobby.icon }}</span>
+            <h3>{{ hobby.title }}</h3>
+            <p>{{ hobby.description }}</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 5. GALLERY SECTION (CSS Grid + Vue Interactive) ==================== -->
+      <!-- EASY EDIT: Modify the 'galleryItems' array inside vue.js -->
+      <section id="gallery" class="section-block box-card">
+        <div class="section-header">
+          <h2>Interactive Gallery</h2>
+        </div>
+
+        <!-- Vue Filter & Search Controls (Flexbox) -->
+        <div class="gallery-toolbar-flex">
+          <div class="filter-buttons-flex" role="group" aria-label="Filter gallery by category">
+            <button
+              type="button"
+              v-for="category in categories"
+              v-bind:key="category"
+              class="filter-btn"
+              v-bind:class="{ active: selectedCategory === category }"
+              v-on:click="selectedCategory = category">
+              {{ category }}
+            </button>
+          </div>
+
+          <div class="gallery-actions-flex">
+            <input
+              type="text"
+              v-model.trim="searchQuery"
+              placeholder="Search captions..."
+              aria-label="Search gallery captions"
+              class="search-input">
+            <button
+              type="button"
+              class="btn-secondary"
+              v-on:click="showAddForm = !showAddForm">
+              {{ showAddForm ? 'Cancel' : '+ Add Photo' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Add Gallery Item Form (Live Vue Reactivity) -->
+        <form v-if="showAddForm" v-on:submit.prevent="addGalleryItem" class="add-photo-form box-card-inner">
+          <h3>Add a New Gallery Item</h3>
+          <div class="form-grid">
+            <input type="text" v-model.trim="newPhoto.title" placeholder="Image Title (e.g., Campus Sunset)" required>
+            <input type="text" v-model.trim="newPhoto.category" placeholder="Category (e.g., Photography)" required>
+            <input type="text" v-model.trim="newPhoto.url" placeholder="Image path or URL (e.g., images/pic5.jpg)" required>
+            <input type="text" v-model.trim="newPhoto.caption" placeholder="Short description" required>
+          </div>
+          <button type="submit" class="btn-primary">Add to Gallery</button>
+        </form>
+
+        <!-- Gallery Grid -->
+        <p v-if="filteredGallery.length === 0" class="empty-state">
+          No gallery items match your current filter.
+        </p>
+
+        <div v-else class="gallery-grid">
+          <figure
+            v-for="(item, index) in filteredGallery"
+            v-bind:key="item.id"
+            class="gallery-card box-card-inner"
+            tabindex="0"
+            v-on:click="openLightbox(index)"
+            v-on:keyup.enter="openLightbox(index)">
+            <div class="gallery-img-wrap">
+              <img v-bind:src="item.url" v-bind:alt="item.title">
+            </div>
+            <figcaption class="gallery-caption">
+              <div class="caption-top-flex">
+                <strong>{{ item.title }}</strong>
+                <span class="badge">{{ item.category }}</span>
+              </div>
+              <p>{{ item.caption }}</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ==================== 6. RESOURCE DOCUMENTATION (Rubric #6 & #12) ==================== -->
+      <section id="resources" class="section-block box-card">
+        <div class="section-header">
+          <h2>Resource Documentation & AI Attribution</h2>
+        </div>
+
+        <div class="resources-grid">
+          <div class="box-card-inner resource-box">
+            <h3>Frameworks & Typography</h3>
+            <ul class="resource-list">
+              <li>
+                <strong>Vue.js 3:</strong> Progressive JavaScript Framework —
+                <a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer">vuejs.org</a>
+              </li>
+              <li>
+                <strong>Google Fonts (Ubuntu Sans Mono):</strong> Typography —
+                <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">fonts.google.com</a>
+              </li>
+              <li>
+                <strong>MDN Web Docs:</strong> CSS Grid & Flexbox specifications —
+                <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">developer.mozilla.org</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="box-card-inner resource-box">
+            <h3>Media & AI Code Assistance</h3>
+            <ul class="resource-list">
+              <li>
+                <strong>Gallery Images:</strong> Personal photography and custom SVG placeholders created for this project.
+              </li>
+              <li>
+                <strong>AI Assistance Link:</strong>
+                <!-- Replace '#' with your shared AI conversation URL -->
+                <a href="#" target="_blank" rel="noopener noreferrer">Paste Your AI Query & Response Link Here</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- ==================== GUESTBOOK (temporary placeholder) ==================== -->
+      <section id="guestbook" class="section-block box-card">
+        <div class="section-header">
+          <h2>Guestbook</h2>
+        </div>
+        <div class="box-card-inner guestbook-placeholder">
+          <p>A survey, comments or guestbook is coming soon.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== LIGHTBOX MODAL (Vue Interactive) ==================== -->
+    <div
+      v-if="activePhoto !== null"
+      class="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      v-bind:aria-label="activePhoto.title"
+      v-on:click.self="closeLightbox">
+      <div class="lightbox-box box-card">
+        <div class="lightbox-header-flex">
+          <span class="badge">{{ lightboxIndex + 1 }} / {{ filteredGallery.length }} • {{ activePhoto.category }}</span>
+          <button type="button" class="btn-secondary" v-on:click="closeLightbox">Close [ESC]</button>
+        </div>
+
+        <img v-bind:src="activePhoto.url" v-bind:alt="activePhoto.title" class="lightbox-img">
+
+        <div class="lightbox-footer-flex">
+          <div>
+            <h3>{{ activePhoto.title }}</h3>
+            <p>{{ activePhoto.caption }}</p>
+          </div>
+          <div class="lightbox-nav-flex">
+            <button type="button" class="btn-primary" v-on:click="prevPhoto">← Prev</button>
+            <button type="button" class="btn-primary" v-on:click="nextPhoto">Next →</button>
+          </div>
         </div>
       </div>
-
-      <section class="Gallery card rounded-0">
-        <h1>Pictures of Stuff That I Like</h1>
-        <div class="collage d-flex flex-nowrap overflow-x-auto">
-          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/b4/dc/4a/b4dc4aa58d37ac525fb9bd281e6dce17.jpg" alt="Picture gallery image 1" width="100" height="100"></div>
-          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/1200x/2b/b2/d6/2bb2d620f68b9b9dbb1860e46de6ee7a.jpg" alt="Picture gallery image 2" width="100" height="100"></div>
-          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/91/b6/37/91b637bf55ae4be22c4bc8ecb19a7f79.jpg" alt="Picture gallery image 3" width="100" height="100"></div>
-          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/ea/66/a9/ea66a9e9debc7c88365e0de15acfb753.jpg" alt="Picture gallery image 4" width="100" height="100"></div>
-          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/a2/20/93/a220930aad872b7f206b16247e5f39e5.jpg" alt="Picture gallery image 5" width="100" height="100"></div>
-          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/dc/85/44/dc8544b6577a5ea63a40963904ab5b7a.jpg" alt="Picture gallery image 6" width="100" height="100"></div>
-          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/5c/28/54/5c285445c6f6d05c7312c2af95a4f914.jpg" alt="Picture gallery image 7" width="100" height="100"></div>
-          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/1200x/25/07/e0/2507e07eb41c5a93aaa898cb1b6513a1.jpg" alt="Picture gallery image 8" width="100" height="100"></div>
-          <div class="flex-shrink-0"><img class="img-fluid" src="https://i.pinimg.com/736x/73/fc/b1/73fcb17657b3abea443f8260a598e797.jpg" alt="Picture gallery image 9" width="100" height="100"></div>
-        </div>
-      </section>
     </div>
-  </main>
 
-  
-  <nav class="navbar d-flex flex-wrap justify-content-center align-items-center gap-2" aria-label="Social links">
-    <p><strong>Socials</strong></p>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container footer-flex">
+        <p>© {{ currentYear }} {{ profile.name }}. Built with HTML5, CSS Grid, Flexbox & Vue 3.</p>
+        <a href="#about">Back to Top ↑</a>
+      </div>
+    </footer>
+  </div>
 
-    <a class="nav-link" href="https://www.facebook.com/joko.padillo">Facebook</a>
-    <a class="nav-link" href="https://github.com/JokoPadillo">GitHub</a>
-    <a class="nav-link" href="https://steamcommunity.com/profiles/76561199122316397/">Steam</a>
-    <a class="nav-link" href="https://www.linkedin.com/in/padillojosephus/">LinkedIn</a>
-  </nav>
-
-  <script src="js/myScript.js"></script>
+  <!-- Vue 3 Official Production CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <!-- Custom Vue Logic -->
+  <script src="js/vue.js"></script>
 </body>
 </html>
