@@ -37,15 +37,13 @@
           <li><a href="#skills" v-on:click="mobileMenuOpen = false">Skills</a></li>
           <li><a href="#hobbies" v-on:click="mobileMenuOpen = false">Hobbies</a></li>
           <li><a href="#gallery" v-on:click="mobileMenuOpen = false">Gallery</a></li>
-          <li><a href="#" v-on:click.prevent="showCredits = true; mobileMenuOpen = false">Resources</a></li>
           <li><a href="#guestbook" v-on:click="mobileMenuOpen = false">Guestbook</a></li>
+          <li><a href="#" v-on:click.prevent="showCredits = true; mobileMenuOpen = false">Resources</a></li>
         </ul>
       </nav>
     </header>
 
     <main class="container main-content">
-      <!-- ==================== 1. ABOUT ME SECTION ==================== -->
-      <!-- EASY EDIT: Update your name, role, bio, and profile picture below -->
       <section id="about" class="section-block box-card">
         <div class="section-header">
           <h1>About Me</h1>
@@ -53,7 +51,6 @@
 
         <div class="hero-flex">
           <div class="profile-frame box-card-inner">
-            <!-- Replace src with 'images/your-photo.jpg' -->
             <img
               v-bind:src="profile.avatar"
               v-bind:alt="profile.name + ' portrait'"
@@ -68,8 +65,6 @@
         </div>
       </section>
 
-      <!-- ==================== 2. EDUCATION BACKGROUND SECTION ==================== -->
-      <!-- EASY EDIT: Update or add <tr> rows inside <tbody> for your schools -->
       <section id="education" class="section-block box-card">
         <div class="section-header">
           <h2>Education</h2>
@@ -126,8 +121,6 @@
         </div>
       </section>
 
-      <!-- ==================== 3. SKILLS SECTION (CSS Grid + Vue) ==================== -->
-      <!-- EASY EDIT: Modify the 'skills' array inside vue.js -->
       <section id="skills" class="section-block box-card">
         <div class="section-header">
           <h2>Skills</h2>
@@ -153,8 +146,6 @@
         </div>
       </section>
 
-      <!-- ==================== 4. HOBBIES SECTION (CSS Grid + Vue) ==================== -->
-      <!-- EASY EDIT: Modify the 'hobbies' array inside vue.js -->
       <section id="hobbies" class="section-block box-card">
         <div class="section-header">
           <h2>Hobbies</h2>
@@ -172,8 +163,6 @@
         </div>
       </section>
 
-      <!-- ==================== 5. GALLERY SECTION (CSS Grid + Vue Interactive) ==================== -->
-      <!-- EASY EDIT: Modify the 'galleryItems' array inside vue.js -->
       <section id="gallery" class="section-block box-card">
         <div class="section-header">
           <h2>Pictures</h2>
@@ -297,9 +286,12 @@
                 <strong>Gallery Images:</strong> Personal photography and custom SVG placeholders created for this project.
               </li>
               <li>
-                <strong>AI Assistance Link:</strong>
-                <!-- Replace '#' with your shared AI conversation URL -->
-                <a href="#" target="_blank" rel="noopener noreferrer">Paste Your AI Query & Response Link Here</a>
+                <strong>AI Assistance Link 1:</strong>
+                <a href="https://share.gemini.google/W31on3IEL2mE" target="_blank" rel="noopener noreferrer">Assisted with the website template</a>
+              </li>
+              <li>
+                <strong>AI Assistance Link 2:</strong>
+                <a href="https://claude.ai/share/8825d1ea-7044-4986-afc4-fa62ec78aded" target="_blank" rel="noopener noreferrer">Assisted with the website design</a>
               </li>
       </ul>
       </div>
@@ -308,7 +300,7 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
       <div class="container footer-flex">
-        <p>© {{ currentYear }} {{ profile.name }}. Built with HTML5, CSS Grid, Flexbox & Vue 3.</p>
+        <p>© {{ currentYear }} {{ profile.name }}.</p>
         <a href="#about">Back to Top ↑</a>
       </div>
     </footer>
