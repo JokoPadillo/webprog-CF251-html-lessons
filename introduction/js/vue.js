@@ -1,90 +1,125 @@
+/* ===== Page controls (plain JavaScript) ===== */
+const menuButton = document.querySelector(".menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+function setMenu(open) {
+  navMenu.classList.toggle("is-open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.textContent = open ? "Close" : "Menu";
+}
+menuButton.addEventListener("click", () => setMenu(!navMenu.classList.contains("is-open")));
+navMenu.addEventListener("click", (event) => {
+  if (event.target !== navMenu) setMenu(false);
+});
+
+const schools = document.querySelectorAll("#education tbody tr");
+let eduIndex = 0;
+
+function showSchool(step) {
+  eduIndex = (eduIndex + step + schools.length) % schools.length;
+  schools.forEach((row, i) => (row.hidden = i !== eduIndex));
+  document.getElementById("edu-count").textContent = `${eduIndex + 1} / ${schools.length}`;
+}
+document.getElementById("edu-prev").addEventListener("click", () => showSchool(-1));
+document.getElementById("edu-next").addEventListener("click", () => showSchool(1));
+showSchool(0);
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ===== Gallery (Vue) ===== */
 const { createApp } = Vue;
 
-// Helper to generate pastel-blue SVG placeholders so images work immediately
-// Replace these calls with local paths like 'images/photo1.jpg' when ready.
-function createPastelPlaceholder(label, bgHex) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
-    <rect width="600" height="450" fill="${bgHex}"/>
-    <rect x="24" y="24" width="552" height="402" fill="none" stroke="#1b365d" stroke-width="4"/>
-    <text x="300" y="220" font-family="monospace" font-size="26" font-weight="bold" fill="#1b365d" text-anchor="middle">${label}</text>
-    <text x="300" y="255" font-family="sans-serif" font-size="16" fill="#4a6b8c" text-anchor="middle">Replace in vue.js with images/your-file.jpg</text>
-  </svg>`;
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-}
-
 createApp({
+  template: `
+        <!-- Vue Filter & Search Controls (Flexbox) -->
+        <div class="gallery-toolbar-flex">
+          <div class="filter-buttons-flex" role="group" aria-label="Filter gallery by category">
+            <button
+              type="button"
+              v-for="category in categories"
+              v-bind:key="category"
+              class="filter-btn"
+              v-bind:class="{ active: selectedCategory === category }"
+              v-on:click="selectedCategory = category">
+              {{ category }}
+            </button>
+          </div>
+
+          <div class="gallery-actions-flex">
+            <input
+              type="text"
+              v-model.trim="searchQuery"
+              placeholder="Search image names..."
+              aria-label="Search gallery by image name"
+              class="search-input">
+          </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <p v-if="filteredGallery.length === 0" class="empty-state">
+          No gallery items match your current filter.
+        </p>
+
+        <div v-else class="gallery-grid">
+          <figure
+            v-for="(item, index) in filteredGallery"
+            v-bind:key="item.id"
+            class="gallery-card box-card-inner"
+            tabindex="0"
+            v-on:click="openLightbox(index)"
+            v-on:keyup.enter="openLightbox(index)">
+            <div class="gallery-img-wrap">
+              <img v-bind:src="item.url" v-bind:alt="item.title">
+            </div>
+            <figcaption class="gallery-caption">
+              <div class="caption-top-flex">
+                <strong>{{ item.title }}</strong>
+                <span class="badge">{{ item.category }}</span>
+              </div>
+              <p>{{ item.caption }}</p>
+            </figcaption>
+          </figure>
+        </div>
+    <!-- ==================== LIGHTBOX MODAL (Vue Interactive) ==================== -->
+    <div
+      v-if="activePhoto !== null"
+      class="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      v-bind:aria-label="activePhoto.title"
+      v-on:click.self="closeLightbox">
+      <div class="lightbox-box box-card">
+        <div class="lightbox-header-flex">
+          <span class="badge">{{ lightboxIndex + 1 }} / {{ filteredGallery.length }} • {{ activePhoto.category }}</span>
+          <button type="button" class="btn-secondary" v-on:click="closeLightbox">Close [ESC]</button>
+        </div>
+
+        <img v-bind:src="activePhoto.url" v-bind:alt="activePhoto.title" class="lightbox-img">
+
+        <div class="lightbox-footer-flex">
+          <div>
+            <h3>{{ activePhoto.title }}</h3>
+            <p>{{ activePhoto.caption }}</p>
+          </div>
+          <div class="lightbox-nav-flex">
+            <button type="button" class="btn-primary" v-on:click="prevPhoto">← Prev</button>
+            <button type="button" class="btn-primary" v-on:click="nextPhoto">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
+
   data() {
     return {
-      mobileMenuOpen: false,
-      showCredits: false,
-      eduIndex: 0,
-      currentYear: new Date().getFullYear(),
-      navName: "Joko",
-      navAvatar: "https://i.pinimg.com/originals/34/c7/e7/34c7e74291f5a4ca4c4b1587709b188c.gif",
-
-      profile: {
-        name: "Josephus Kobe Z. Padillo",
-        tagline: "BSCS Specialized in Cybersecurity & Forensics",
-        bio: "Currently a second year CS student. Hopefully my future looks bright",
-        avatar: "images/joko.jpg"
-      },
-
-      skills: [
-        {
-          name: "HTML",
-          icon: "devicon-html5-plain",
-          level: "Average",
-          percent: 20,
-          description: "Page structure and semantic markup."
-        },
-        {
-          name: "CSS",
-          icon: "devicon-css3-plain",
-          level: "Average",
-          percent: 20,
-          description: "Layouts with Grid and Flexbox."
-        },
-        {
-          name: "JavaScript",
-          icon: "devicon-javascript-plain",
-          level: "Average",
-          percent: 20,
-          description: "Interactive features with Vue."
-        },
-        {
-          name: "Python",
-          icon: "devicon-python-plain",
-          level: "Average",
-          percent: 20,
-          description: "Scripting and problem-solving."
-        }
-      ],
-
-      hobbies: [
-        {
-          icon: "sports_esports",
-          title: "Gaming",
-          description: "I mostly play Gacha Games (AK, FGO, UMA, Limbus) and JRPGS (SMT, Trails). "
-        },
-        {
-          icon: "book_ribbon",
-          title: "Reading",
-          description: "Avid enjoyer of Manga's and Japanese Lightnovels"
-        },
-        {
-          icon: "headphones",
-          title: "Listening to Music",
-          description: "Fond of Jazz, Lofi, and Techno themes"
-        }
-      ],
-
+      // Edit your pictures here
       galleryItems: [
         {
           id: 1,
           title: "CCB5 625",
           category: "Gaming",
           url: "images/Screenshot_2026-12-11-17-59-29-253_com.YoStarEN.Arknights.jpg",
-          caption: "625 clear of Contigency Contract: Battleplan 5"
+          caption: "625 clear of Contingency Contract: Battleplan 5"
         },
         {
           id: 2,
@@ -112,7 +147,7 @@ createApp({
           title: "Research Meetup",
           category: "Personal",
           url: "images/-Pff5CMI.jpg",
-          caption: "Research activty back in Grade 10"
+          caption: "Research activity back in Grade 10"
         },
         {
           id: 6,
@@ -130,21 +165,9 @@ createApp({
         }
       ],
 
-      // Gallery Interactive State
       selectedCategory: "All",
       searchQuery: "",
-      lightboxIndex: null,
-      showAddForm: false,
-      newPhoto: {
-        title: "",
-        category: "",
-        url: "",
-        caption: ""
-      },
-
-      comments: [],
-      newComment: { name: "", message: "" },
-
+      lightboxIndex: null
     };
   },
 
@@ -193,30 +216,42 @@ createApp({
         (this.lightboxIndex - 1 + this.filteredGallery.length) % this.filteredGallery.length;
     },
 
-    addGalleryItem() {
-      if (!this.newPhoto.title || !this.newPhoto.url) return;
-
-      this.galleryItems.unshift({
-        id: Date.now(),
-        title: this.newPhoto.title,
-        category: this.newPhoto.category || "General",
-        url: this.newPhoto.url,
-        caption: this.newPhoto.caption || "Added to gallery."
-      });
-
-      this.newPhoto = { title: "", category: "", url: "", caption: "" };
-      this.showAddForm = false;
-      this.selectedCategory = "All";
-    },
-
     handleKeydown(event) {
-      if (event.key === "Escape") this.showCredits = false;
       if (this.lightboxIndex === null) return;
       if (event.key === "Escape") this.closeLightbox();
       if (event.key === "ArrowRight") this.nextPhoto();
       if (event.key === "ArrowLeft") this.prevPhoto();
-    },
+    }
+  },
 
+  mounted() {
+    window.addEventListener("keydown", this.handleKeydown);
+  }
+}).mount("#gallery-app");
+
+/* ===== Guestbook (Vue) ===== */
+createApp({
+  template: `
+        <form class="guestbook-form" v-on:submit.prevent="addComment">
+          <input type="text" v-model.trim="newComment.name" placeholder="Your name (optional)" aria-label="Your name">
+          <textarea v-model.trim="newComment.message" placeholder="Leave a comment" aria-label="Comment" rows="3" required></textarea>
+          <button type="submit" class="btn-primary">Post</button>
+        </form>
+
+        <div v-for="(comment, i) in comments" v-bind:key="comments.length - i" class="box-card-inner comment">
+          <strong>{{ comment.name }}</strong>
+          <p>{{ comment.message }}</p>
+        </div>
+  `,
+
+  data() {
+    return {
+      comments: [],
+      newComment: { name: "", message: "" }
+    };
+  },
+
+  methods: {
     addComment() {
       if (!this.newComment.message) return;
       this.comments.unshift({
@@ -225,13 +260,10 @@ createApp({
       });
       this.newComment = { name: "", message: "" };
     }
-  },
-
-  mounted() {
-    window.addEventListener("keydown", this.handleKeydown);
-  },
-
-  beforeUnmount() {
-    window.removeEventListener("keydown", this.handleKeydown);
   }
-}).mount("#app");
+}).mount("#guestbook-app");
+
+// Re-align a #link after the gallery has taken up its space
+if (location.hash) {
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}

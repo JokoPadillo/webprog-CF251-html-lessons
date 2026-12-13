@@ -1,400 +1,60 @@
+/* ===== Theme ===== */
 :root {
-  --bg-page: #f0f6fc;         /* Soft Ice Pastel Blue */
-  --bg-card: #ffffff;         /* Crisp White Box Surface */
-  --bg-card-alt: #e4effa;     /* Light Powder Blue Inner Box */
-  --pastel-primary: #7fb3e6;  /* Pastel Sky Blue Accent */
-  --pastel-hover: #5c9ad6;    /* Medium Pastel Blue Hover */
-  --border-color: #8bb8e8;    /* Distinct Boxy Border */
-  --shadow-color: #bfd9f2;    /* Hard Boxy Drop Shadow */
-  --text-main: #1b365d;       /* Deep Slate Navy (High Contrast) */
-  --text-muted: #4a6b8c;      /* Muted Steel Blue */
-  --link-default: #2563a6;    /* Standard Link Blue */
-  --link-visited: #4c518a;    /* Visited Link Indigo-Blue */
-  --link-active: #14365d;     /* Active Link Deep Navy */
+  --bg-page: #315e83;
+  --bg-card: #dcebf6;
+  --bg-card-alt: #a9c4da;
+  --pastel-primary: #315e83;
+  --pastel-hover: #24486a;
+  --border-color: #56799a;
+  --text-main: #1b3147;
+  --text-muted: #27425c;
+  --link-default: #123f68;
+  --link-visited: #3b356f;
+  --link-active: #14365d;
 }
 
-/* Smooth scrolling & Box Sizing Reset */
-html {
-  scroll-behavior: smooth;
-  box-sizing: border-box;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: inherit;
-}
+/* ===== Base ===== */
+html { scroll-behavior: smooth; box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
 
 body {
   margin: 0;
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "Ubuntu Sans Mono", monospace;
+  font-size: 1.05rem;
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.6;
 }
 
-img {
-  max-width: 100%;
-  display: block;
-}
+img { max-width: 100%; display: block; }
 
-/* Container */
-.container {
-  width: 92%;
-  max-width: 1080px;
-  margin: 0 auto;
-}
-
-.main-content {
-  padding: 2rem 0 3rem;
-}
-
-/* ==========================================================================
-   Link States (Rubric #3: link, visited link, active link)
-   ========================================================================== */
-a:link {
-  color: var(--link-default);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-a:visited {
-  color: var(--link-visited);
-}
-
-a:hover {
-  color: var(--pastel-hover);
-}
-
-a:active {
-  color: var(--link-active);
-  background-color: var(--bg-card-alt);
-}
-
-/* ==========================================================================
-   Boxy Container Aesthetic
-   ========================================================================== */
-.box-card {
-  background-color: var(--bg-card);
-  border: 2px solid var(--border-color);
-  box-shadow: 6px 6px 0 var(--shadow-color);
-  border-radius: 2px;
-  padding: 1.75rem;
-  margin-bottom: 2.25rem;
-}
-
-.box-card-inner {
-  background-color: var(--bg-card-alt);
-  border: 2px solid var(--border-color);
-  box-shadow: 3px 3px 0 var(--shadow-color);
-  border-radius: 2px;
-  padding: 1.25rem;
-}
-
-/* Section Headings */
-.section-header {
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.section-tag {
-  display: inline-block;
-  font-family: "Space Mono", monospace;
-  font-size: 0.8rem;
-  background-color: var(--bg-card-alt);
-  border: 1px solid var(--border-color);
-  padding: 0.15rem 0.5rem;
-  margin-bottom: 0.35rem;
-  color: var(--text-muted);
-}
+.container { width: 92%; max-width: 1080px; margin: 0 auto; }
+.main-content { padding: 2rem 0 3rem; }
 
 h1, h2, h3 {
   margin: 0.25rem 0 0.5rem;
   color: var(--text-main);
   line-height: 1.25;
 }
+h1 { font-size: 1.85rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.1rem; }
 
-h1 {
-  font-size: 1.85rem;
-}
+/* ===== Link states ===== */
+a:link { color: var(--link-default); text-decoration: underline; text-underline-offset: 3px; }
+a:visited { color: var(--link-visited); }
+a:hover { color: var(--pastel-hover); }
+a:active { color: var(--link-active); background-color: var(--bg-card-alt); }
 
-h2 {
-  font-size: 1.55rem;
-}
-
-h3 {
-  font-size: 1.1rem;
-}
-
-/* ==========================================================================
-   Navigation Bar Visuals
-   ========================================================================== */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
+/* ===== Boxes ===== */
+.box-card {
+  position: relative;
   background-color: var(--bg-card);
-  border-bottom: 2px solid var(--border-color);
-}
-
-.brand-logo:link,
-.brand-logo:visited {
-  font-family: "Space Mono", monospace;
-  font-size: 1.2rem;
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--text-main);
-  background-color: var(--bg-card-alt);
-  border: 2px solid var(--border-color);
-  padding: 0.35rem 0.75rem;
-}
-
-.nav-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-links a:link,
-.nav-links a:visited {
-  text-decoration: none;
-  color: var(--text-main);
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.45rem 0.85rem;
-  border: 2px solid transparent;
-  display: block;
-}
-
-.nav-links a:hover,
-.nav-links a:focus {
-  background-color: var(--bg-card-alt);
-  border-color: var(--border-color);
-}
-
-.nav-links a:active {
-  background-color: var(--pastel-primary);
-  color: #ffffff;
-}
-
-/* ==========================================================================
-   About Section Elements
-   ========================================================================== */
-.profile-frame {
-  padding: 0.5rem;
-  flex-shrink: 0;
-}
-
-.profile-img {
-  width: 170px;
-  height: 170px;
-  object-fit: cover;
-  border: 2px solid var(--border-color);
-}
-
-.subtitle {
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-top: 0;
-}
-
-.info-chip {
-  background-color: var(--bg-card-alt);
-  border: 1px solid var(--border-color);
-  padding: 0.35rem 0.75rem;
-  font-size: 0.9rem;
-}
-
-
-/* ==========================================================================
-   Table Styling (Rubric #3: table color scheme & borders)
-   ========================================================================== */
-.table-wrapper {
-  overflow-x: auto;
-}
-
-.pastel-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: var(--bg-card);
-  border: 2px solid var(--border-color);
-}
-
-.pastel-table th,
-.pastel-table td {
-  border: 2px solid var(--border-color);
-  padding: 0.85rem 1rem;
-  text-align: left;
-}
-
-.pastel-table thead th {
-  background-color: var(--pastel-primary);
-  color: #ffffff;
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   Skills, Hobbies & Badges
-   ========================================================================== */
-.badge {
-  font-family: "Space Mono", monospace;
-  font-size: 0.75rem;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  padding: 0.15rem 0.5rem;
-  color: var(--text-main);
-}
-
-.progress-track {
-  width: 100%;
-  height: 10px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  margin-top: 0.75rem;
-}
-
-.progress-fill {
-  height: 100%;
-  background-color: var(--pastel-primary);
-}
-
-.hobby-icon {
-  font-size: 1.65rem;
-  display: inline-block;
-  margin-bottom: 0.35rem;
-}
-
-/* ==========================================================================
-   Buttons, Inputs & Gallery Cards
-   ========================================================================== */
-.filter-btn,
-.btn-primary,
-.btn-secondary,
-.menu-toggle {
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 0.9rem;
-  padding: 0.45rem 0.9rem;
-  border: 2px solid var(--border-color);
+  border: 3px solid #fff;
   border-radius: 2px;
-  cursor: pointer;
-  background-color: var(--bg-card);
-  color: var(--text-main);
+  padding: 1.75rem;
+  margin-bottom: 2.25rem;
 }
-
-.filter-btn:hover,
-.btn-secondary:hover,
-.menu-toggle:hover {
-  background-color: var(--bg-card-alt);
-}
-
-.filter-btn.active,
-.btn-primary {
-  background-color: var(--pastel-primary);
-  color: #ffffff;
-}
-
-.btn-primary:hover {
-  background-color: var(--pastel-hover);
-}
-
-.search-input,
-.add-photo-form input {
-  font-family: inherit;
-  font-size: 0.9rem;
-  padding: 0.45rem 0.75rem;
-  border: 2px solid var(--border-color);
-  background-color: var(--bg-card);
-  color: var(--text-main);
-}
-
-.add-photo-form {
-  margin-bottom: 1.5rem;
-}
-
-.gallery-card {
-  margin: 0;
-  padding: 0.85rem;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.gallery-card:hover,
-.gallery-card:focus {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--pastel-primary);
-}
-
-.gallery-img-wrap {
-  border: 2px solid var(--border-color);
-  background-color: var(--bg-card);
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-}
-
-.gallery-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.gallery-caption {
-  margin-top: 0.75rem;
-}
-
-.gallery-caption p {
-  margin: 0.35rem 0 0;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
-   Lightbox Modal & Footer
-   ========================================================================== */
-.lightbox-backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(27, 54, 93, 0.7);
-  z-index: 200;
-  padding: 1rem;
-  overflow-y: auto;
-}
-
-.lightbox-box {
-  max-width: 720px;
-  margin: 2rem auto;
-}
-
-.lightbox-img {
-  width: 100%;
-  max-height: 440px;
-  object-fit: contain;
-  background-color: var(--bg-card-alt);
-  border: 2px solid var(--border-color);
-  margin: 1rem 0;
-}
-
-.resource-list {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
-}
-
-.resource-list li {
-  margin-bottom: 0.5rem;
-}
-
-.site-footer {
-  background-color: var(--bg-card);
-  border-top: 2px solid var(--border-color);
-  padding: 1.25rem 0;
-  font-size: 0.9rem;
-}
-
-/* ==========================================================================
-   Device-style boxes
-   ========================================================================== */
-.box-card { position: relative; }
 
 /* Faceplate bar with three square port lights */
 .box-card::before {
@@ -418,51 +78,42 @@ h3 {
   left: 2.5rem;
   width: 2px;
   height: calc(2.25rem + 2px);
-  background-color: var(--border-color);
+  background-color: #fff;
 }
 
-/* Lighter inner boxes; only clickable cards keep the heavy edge and shadow */
+.section-block { scroll-margin-top: 6.5rem; }
+
+.section-header {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
 .box-card-inner {
-  border-width: 1px;
-  box-shadow: none;
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 rgba(27, 49, 71, 0.25);
+  padding: 1.25rem;
 }
 
-.gallery-card {
-  border-width: 2px;
-  box-shadow: 3px 3px 0 var(--shadow-color);
+/* ===== Header ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--bg-card-alt);
 }
-
-
-/* ==========================================================================
-   Steel-blue theme
-   ========================================================================== */
-:root {
-  --bg-page: #315e83;
-  --bg-card: #dcebf6;
-  --bg-card-alt: #a9c4da;
-  --pastel-primary: #315e83;
-  --pastel-hover: #24486a;
-  --border-color: #56799a;
-  --text-main: #1b3147;
-  --text-muted: #27425c;
-  --link-default: #123f68;
-  --link-visited: #3b356f;
-}
-
-body, .section-tag, .badge { font-family: "Ubuntu Sans Mono", monospace; }
-body { font-size: 1.05rem; }
-
-.box-card { border: 3px solid #fff; box-shadow: none; }
-.section-block + .section-block::after { background-color: #fff; }
-
-.site-header { background-color: var(--bg-page); border-bottom: 1px solid var(--bg-card-alt); }
 
 .brand-logo:link,
 .brand-logo:visited {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
   color: #fff;
   background: none;
   border: 0;
@@ -471,29 +122,62 @@ body { font-size: 1.05rem; }
 
 .brand-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 
+.nav-links { list-style: none; margin: 0; padding: 0; }
+
 .nav-links a:link,
-.nav-links a:visited,
-.menu-toggle { color: #fff; }
-.menu-toggle { background: none; border-color: #fff; }
-.nav-links a:hover,
-.nav-links a:focus,
-.menu-toggle:hover { background-color: var(--bg-card); color: var(--text-main); }
-
-.site-footer { background-color: var(--bg-page); border-top: 1px solid var(--bg-card-alt); color: #fff; }
-.site-footer a:link,
-.site-footer a:visited { color: #fff; }
-
-.guestbook-placeholder {
-  border-style: dashed;
-  text-align: center;
-  padding: 2.5rem 1rem;
+.nav-links a:visited {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.85rem;
+  border: 2px solid transparent;
 }
 
-.section-block { scroll-margin-top: 6.5rem; }
+.nav-links a:active { background-color: var(--pastel-primary); color: #fff; }
 
+.nav-links a:hover,
+.nav-links a:focus {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+/* ===== About ===== */
+.profile-frame { padding: 0.5rem; flex-shrink: 0; }
+
+.profile-img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border: 2px solid var(--border-color);
+}
+
+.subtitle { font-weight: 600; color: var(--text-muted); margin-top: 0; }
+
+/* ===== Education ===== */
 #education { display: flex; flex-direction: column; }
 #education .table-wrapper { min-height: 15rem; }
 #education tbody tr { animation: slide-in 0.3s ease; }
+
+.table-wrapper { overflow-x: auto; }
+
+.pastel-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+}
+
+.pastel-table th,
+.pastel-table td {
+  border: 2px solid var(--border-color);
+  padding: 0.85rem 1rem;
+  text-align: left;
+}
+
+.pastel-table thead th { background-color: var(--pastel-primary); color: #fff; font-weight: 700; }
 
 .edu-controls {
   display: flex;
@@ -507,30 +191,99 @@ body { font-size: 1.05rem; }
   from { opacity: 0; transform: translateX(20px); }
 }
 
+/* ===== Skills and hobbies ===== */
+.badge {
+  font-family: "Ubuntu Sans Mono", monospace;
+  font-size: 0.75rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 0.15rem 0.5rem;
+  color: var(--text-main);
+}
+
+.skill-card { box-shadow: 0 4px 10px rgba(27, 49, 71, 0.3); }
+.skill-title { display: flex; align-items: center; gap: 0.6rem; }
+.skill-title i { font-size: 1.8rem; color: var(--text-main); }
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  margin-top: 0.75rem;
+}
+.progress-fill { height: 100%; background-color: var(--pastel-primary); }
+
 .material-symbols-outlined.hobby-icon {
+  display: inline-block;
+  margin-bottom: 0.35rem;
   font-size: 30px;
   color: #4c518a;
 }
 
-@media (min-width: 601px) and (max-width: 900px) {
-  .hobby-card:last-child {
-    grid-column: span 2;
-    justify-self: center;
-    width: calc(50% - 0.625rem);
-  }
-}
-
-.skill-title {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.skill-title i {
-  font-size: 1.8rem;
+/* ===== Buttons and inputs ===== */
+.filter-btn,
+.btn-primary,
+.btn-secondary,
+.menu-toggle {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--border-color);
+  border-radius: 2px;
+  cursor: pointer;
+  background-color: var(--bg-card);
   color: var(--text-main);
 }
 
+.filter-btn:hover,
+.btn-secondary:hover { background-color: var(--bg-card-alt); }
+
+.filter-btn.active,
+.btn-primary { background-color: var(--pastel-primary); color: #fff; }
+
+.btn-primary:hover { background-color: var(--pastel-hover); }
+
+.menu-toggle { background: none; border-color: #fff; color: #fff; }
+.menu-toggle:hover { background-color: var(--bg-card); color: var(--text-main); }
+
+.search-input {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.75rem;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+}
+
+/* ===== Gallery ===== */
+.gallery-card {
+  margin: 0;
+  padding: 0.85rem;
+  border-width: 2px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.gallery-card:hover,
+.gallery-card:focus {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--pastel-primary);
+}
+
+.gallery-img-wrap {
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-card);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.gallery-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+.gallery-caption { margin-top: 0.75rem; }
+.gallery-caption p { margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
+
+/* ===== Guestbook ===== */
 .guestbook-form { display: grid; gap: 0.6rem; }
 .guestbook-form input,
 .guestbook-form textarea {
@@ -543,10 +296,65 @@ body { font-size: 1.05rem; }
 .comment p { margin: 0.25rem 0 0; white-space: pre-line; }
 .social-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0; }
 
-.box-card-inner {
-  box-shadow: 4px 4px 0 rgba(27, 49, 71, 0.25);
+/* ===== Pop-ups ===== */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(27, 54, 93, 0.7);
+  z-index: 200;
+  padding: 1rem;
+  overflow-y: auto;
 }
+.lightbox-box { max-width: 720px; margin: 2rem auto; }
+.lightbox-img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  background-color: var(--bg-card-alt);
+  border: 2px solid var(--border-color);
+  margin: 1rem 0;
+}
+.resource-list { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+.resource-list li { margin-bottom: 0.5rem; }
 
-.skill-card {
-  box-shadow: 0 4px 10px rgba(27, 49, 71, 0.3);
+/* ===== Footer ===== */
+.site-footer {
+  background-color: var(--bg-page);
+  border-top: 1px solid var(--bg-card-alt);
+  color: #fff;
+  padding: 1.25rem 0;
+  font-size: 0.9rem;
+}
+.site-footer a:link,
+.site-footer a:visited { color: #fff; }
+
+/* ===== Resources pop-up and its menu button ===== */
+.credits {
+  position: fixed;
+  width: 92%;
+  max-width: 720px;
+  max-height: 90vh;
+  margin: auto;
+  overflow-y: auto;
+  color: var(--text-main);
+}
+.credits::backdrop { background-color: rgba(27, 54, 93, 0.7); }
+
+.nav-button {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  color: #fff;
+  background: none;
+  border: 2px solid transparent;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}
+.nav-button:hover,
+.nav-button:focus-visible {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-main);
 }

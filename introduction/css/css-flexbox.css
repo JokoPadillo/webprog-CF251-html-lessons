@@ -30,13 +30,6 @@
   gap: 0.35rem;
 }
 
-.info-chips-flex {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 0.75rem;
-}
-
 /* Card Header Rows */
 .skill-top-flex,
 .caption-top-flex,

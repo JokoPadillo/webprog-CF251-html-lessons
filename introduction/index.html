@@ -18,25 +18,18 @@
     <!-- ==================== NAVIGATION BAR (Flexbox) ==================== -->
     <header class="site-header">
       <nav class="navbar container" aria-label="Primary Navigation">
-        <a href="#about" class="brand-logo"><img v-bind:src="navAvatar" alt="" class="brand-avatar">{{ navName }}</a>
+        <a href="#about" class="brand-logo"><img src="https://i.pinimg.com/originals/34/c7/e7/34c7e74291f5a4ca4c4b1587709b188c.gif" alt="" class="brand-avatar">Joko</a>
 
         <!-- Mobile Menu Toggle Button -->
-        <button
-          type="button"
-          class="menu-toggle"
-          v-on:click="mobileMenuOpen = !mobileMenuOpen"
-          v-bind:aria-expanded="mobileMenuOpen.toString()"
-          aria-controls="nav-menu">
-          {{ mobileMenuOpen ? 'Close' : 'Menu' }}
-        </button>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
 
-        <ul id="nav-menu" class="nav-links" v-bind:class="{ 'is-open': mobileMenuOpen }">
-          <li><a href="#about" v-on:click="mobileMenuOpen = false">Introduction</a></li>
-          <li><a href="#skills" v-on:click="mobileMenuOpen = false">Skills</a></li>
-          <li><a href="#hobbies" v-on:click="mobileMenuOpen = false">Hobbies</a></li>
-          <li><a href="#gallery" v-on:click="mobileMenuOpen = false">Gallery</a></li>
-          <li><a href="#guestbook" v-on:click="mobileMenuOpen = false">Guestbook</a></li>
-          <li><a href="#" v-on:click.prevent="showCredits = true; mobileMenuOpen = false">Resources</a></li>
+        <ul id="nav-menu" class="nav-links">
+          <li><a href="#about">Introduction</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#hobbies">Hobbies</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#guestbook">Guestbook</a></li>
+          <li><button type="button" class="nav-button" popovertarget="credits">Resources</button></li>
         </ul>
       </nav>
     </header>
@@ -49,16 +42,13 @@
 
         <div class="hero-flex">
           <div class="profile-frame box-card-inner">
-            <img
-              v-bind:src="profile.avatar"
-              v-bind:alt="profile.name + ' portrait'"
-              class="profile-img">
+            <img src="images/joko.jpg" alt="Josephus Kobe Z. Padillo portrait" class="profile-img">
           </div>
 
           <div class="about-details">
-            <h2>{{ profile.name }}</h2>
-            <p class="subtitle">{{ profile.tagline }}</p>
-            <p class="bio-text">{{ profile.bio }}</p>
+            <h2>Josephus Kobe Z. Padillo</h2>
+            <p class="subtitle">BSCS Specialized in Cybersecurity &amp; Forensics</p>
+            <p class="bio-text">Currently a second year CS student. Hopefully my future looks bright</p>
           </div>
         </div>
       </section>
@@ -79,31 +69,31 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-show="eduIndex === 0">
+              <tr>
                 <td><strong>BSCS Specialized in Cybersecurity & Forensics</strong></td>
                 <td>Asia Pacific College</td>
                 <td>2025 – Present</td>
                 <td>Barely surviving</td>
               </tr>
-              <tr v-show="eduIndex === 1">
+              <tr hidden>
                 <td><strong>STEM - IT</strong></td>
                 <td>Asia Pacific College</td>
                 <td>2023 – 2024</td>
                 <td>Chillest 2 years of my life</td>
               </tr>
-              <tr v-show="eduIndex === 2">
+              <tr hidden>
                 <td><strong>Junior High School</strong></td>
                 <td>Naga City Science High School</td>
                 <td>2019 – 2022</td>
                 <td>Almost failed multiple times</td>
               </tr>
-              <tr v-show="eduIndex === 3">
+              <tr hidden>
                 <td><strong>Grade School</strong></td>
                 <td>Naga Parochial School</td>
                 <td>2016 – 2018</td>
                 <td>Holy Arc</td>
               </tr>
-              <tr v-show="eduIndex === 4">
+              <tr hidden>
                 <td><strong>Grade School</strong></td>
                 <td>Naga Central School 1</td>
                 <td>2013 – 2015</td>
@@ -113,9 +103,9 @@
           </table>
         </div>
         <div class="edu-controls">
-          <button type="button" class="btn-primary" v-on:click="eduIndex = (eduIndex + 4) % 5">← Prev</button>
-          <span>{{ eduIndex + 1 }} / 5</span>
-          <button type="button" class="btn-primary" v-on:click="eduIndex = (eduIndex + 1) % 5">Next →</button>
+          <button type="button" class="btn-primary" id="edu-prev">← Prev</button>
+          <span id="edu-count">1 / 5</span>
+          <button type="button" class="btn-primary" id="edu-next">Next →</button>
         </div>
       </section>
 
@@ -125,20 +115,56 @@
         </div>
 
         <div class="skills-grid">
-          <article
-            v-for="skill in skills"
-            v-bind:key="skill.name"
-            class="box-card-inner skill-card">
+          <article class="box-card-inner skill-card">
             <div class="skill-top-flex">
               <div class="skill-title">
-                <i v-bind:class="skill.icon" aria-hidden="true"></i>
-                <h3>{{ skill.name }}</h3>
+                <i class="devicon-html5-plain" aria-hidden="true"></i>
+                <h3>HTML</h3>
               </div>
-              <span class="badge">{{ skill.level }}</span>
+              <span class="badge">Average</span>
             </div>
-            <p>{{ skill.description }}</p>
+            <p>Page structure and semantic markup.</p>
             <div class="progress-track" aria-hidden="true">
-              <div class="progress-fill" v-bind:style="{ width: skill.percent + '%' }"></div>
+              <div class="progress-fill" style="width: 20%"></div>
+            </div>
+          </article>
+          <article class="box-card-inner skill-card">
+            <div class="skill-top-flex">
+              <div class="skill-title">
+                <i class="devicon-css3-plain" aria-hidden="true"></i>
+                <h3>CSS</h3>
+              </div>
+              <span class="badge">Average</span>
+            </div>
+            <p>Layouts with Grid and Flexbox.</p>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" style="width: 20%"></div>
+            </div>
+          </article>
+          <article class="box-card-inner skill-card">
+            <div class="skill-top-flex">
+              <div class="skill-title">
+                <i class="devicon-javascript-plain" aria-hidden="true"></i>
+                <h3>JavaScript</h3>
+              </div>
+              <span class="badge">Average</span>
+            </div>
+            <p>Interactive features with Vue.</p>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" style="width: 20%"></div>
+            </div>
+          </article>
+          <article class="box-card-inner skill-card">
+            <div class="skill-top-flex">
+              <div class="skill-title">
+                <i class="devicon-python-plain" aria-hidden="true"></i>
+                <h3>Python</h3>
+              </div>
+              <span class="badge">Average</span>
+            </div>
+            <p>Scripting and problem-solving.</p>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" style="width: 20%"></div>
             </div>
           </article>
         </div>
@@ -150,13 +176,20 @@
         </div>
 
         <div class="hobbies-grid">
-          <article
-            v-for="hobby in hobbies"
-            v-bind:key="hobby.title"
-            class="box-card-inner hobby-card">
-            <span class="material-symbols-outlined hobby-icon" aria-hidden="true">{{ hobby.icon }}</span>
-            <h3>{{ hobby.title }}</h3>
-            <p>{{ hobby.description }}</p>
+          <article class="box-card-inner hobby-card">
+            <span class="material-symbols-outlined hobby-icon" aria-hidden="true">sports_esports</span>
+            <h3>Gaming</h3>
+            <p>I mostly play Gacha Games (AK, FGO, UMA, Limbus) and JRPGS (SMT, Trails).</p>
+          </article>
+          <article class="box-card-inner hobby-card">
+            <span class="material-symbols-outlined hobby-icon" aria-hidden="true">book_ribbon</span>
+            <h3>Reading</h3>
+            <p>Avid enjoyer of Manga's and Japanese Lightnovels</p>
+          </article>
+          <article class="box-card-inner hobby-card">
+            <span class="material-symbols-outlined hobby-icon" aria-hidden="true">headphones</span>
+            <h3>Listening to Music</h3>
+            <p>Fond of Jazz, Lofi, and Techno themes</p>
           </article>
         </div>
       </section>
@@ -166,55 +199,7 @@
           <h2>Pictures</h2>
         </div>
 
-        <!-- Vue Filter & Search Controls (Flexbox) -->
-        <div class="gallery-toolbar-flex">
-          <div class="filter-buttons-flex" role="group" aria-label="Filter gallery by category">
-            <button
-              type="button"
-              v-for="category in categories"
-              v-bind:key="category"
-              class="filter-btn"
-              v-bind:class="{ active: selectedCategory === category }"
-              v-on:click="selectedCategory = category">
-              {{ category }}
-            </button>
-          </div>
-
-          <div class="gallery-actions-flex">
-            <input
-              type="text"
-              v-model.trim="searchQuery"
-              placeholder="Search image names..."
-              aria-label="Search gallery by image name"
-              class="search-input">
-          </div>
-        </div>
-
-        <!-- Gallery Grid -->
-        <p v-if="filteredGallery.length === 0" class="empty-state">
-          No gallery items match your current filter.
-        </p>
-
-        <div v-else class="gallery-grid">
-          <figure
-            v-for="(item, index) in filteredGallery"
-            v-bind:key="item.id"
-            class="gallery-card box-card-inner"
-            tabindex="0"
-            v-on:click="openLightbox(index)"
-            v-on:keyup.enter="openLightbox(index)">
-            <div class="gallery-img-wrap">
-              <img v-bind:src="item.url" v-bind:alt="item.title">
-            </div>
-            <figcaption class="gallery-caption">
-              <div class="caption-top-flex">
-                <strong>{{ item.title }}</strong>
-                <span class="badge">{{ item.category }}</span>
-              </div>
-              <p>{{ item.caption }}</p>
-            </figcaption>
-          </figure>
-        </div>
+        <div id="gallery-app"></div>
       </section>
       
       <!-- ==================== GUESTBOOK ==================== -->
@@ -223,16 +208,7 @@
           <h2>Guestbook</h2>
           <h3>Leave your impressions and feedback here</h3>
         </div>
-        <form class="guestbook-form" v-on:submit.prevent="addComment">
-          <input type="text" v-model.trim="newComment.name" placeholder="Your name (optional)" aria-label="Your name">
-          <textarea v-model.trim="newComment.message" placeholder="Leave a comment" aria-label="Comment" rows="3" required></textarea>
-          <button type="submit" class="btn-primary">Post</button>
-        </form>
-
-        <div v-for="(comment, i) in comments" v-bind:key="comments.length - i" class="box-card-inner comment">
-          <strong>{{ comment.name }}</strong>
-          <p>{{ comment.message }}</p>
-        </div>
+        <div id="guestbook-app"></div>
 
         <p class="social-links">
           Find me on:
@@ -244,43 +220,11 @@
       </section>
     </main>
 
-    <!-- ==================== LIGHTBOX MODAL (Vue Interactive) ==================== -->
-    <div
-      v-if="activePhoto !== null"
-      class="lightbox-backdrop"
-      role="dialog"
-      aria-modal="true"
-      v-bind:aria-label="activePhoto.title"
-      v-on:click.self="closeLightbox">
-      <div class="lightbox-box box-card">
-        <div class="lightbox-header-flex">
-          <span class="badge">{{ lightboxIndex + 1 }} / {{ filteredGallery.length }} • {{ activePhoto.category }}</span>
-          <button type="button" class="btn-secondary" v-on:click="closeLightbox">Close [ESC]</button>
-        </div>
-
-        <img v-bind:src="activePhoto.url" v-bind:alt="activePhoto.title" class="lightbox-img">
-
-        <div class="lightbox-footer-flex">
-          <div>
-            <h3>{{ activePhoto.title }}</h3>
-            <p>{{ activePhoto.caption }}</p>
-          </div>
-          <div class="lightbox-nav-flex">
-            <button type="button" class="btn-primary" v-on:click="prevPhoto">← Prev</button>
-            <button type="button" class="btn-primary" v-on:click="nextPhoto">Next →</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- ====================  RESOURCE DOCUMENTATION  ==================== -->    
-    <div v-show="showCredits" class="lightbox-backdrop" style="display: none"
-       role="dialog" aria-modal="true" aria-label="Resources and AI attribution"
-       v-on:click.self="showCredits = false">
-      <div class="lightbox-box box-card">
+    <div id="credits" class="box-card credits" popover>
         <div class="lightbox-header-flex">
           <h2>Resources &amp; AI Attribution</h2>
-          <button type="button" class="btn-secondary" v-on:click="showCredits = false">Close</button>
+          <button type="button" class="btn-secondary" popovertarget="credits" popovertargetaction="hide">Close</button>
         </div>
       <ul class="resource-list">
               <li>
@@ -290,6 +234,10 @@
               <li>
                 <strong>Google Fonts (Ubuntu Sans Mono):</strong> Typography —
                 <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">fonts.google.com</a>
+              </li>
+              <li>
+                <strong>Material Symbols (Google Fonts):</strong> Hobby icons —
+                <a href="https://fonts.google.com/icons" target="_blank" rel="noopener noreferrer">fonts.google.com/icons</a>
               </li>
               <li>
                 <strong>MDN Web Docs:</strong> CSS Grid & Flexbox specifications —
@@ -309,13 +257,12 @@
                 <a href="https://claude.ai/share/8825d1ea-7044-4986-afc4-fa62ec78aded" target="_blank" rel="noopener noreferrer">Claude</a>
               </li>
       </ul>
-      </div>
     </div>
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
       <div class="container footer-flex">
-        <p>© {{ currentYear }} {{ profile.name }}.</p>
+        <p>© <span id="year">2026</span> Josephus Kobe Z. Padillo.</p>
         <a href="#about">Back to Top ↑</a>
       </div>
     </footer>
