@@ -54,3 +54,17 @@
   #education .pastel-table tr { padding: 0.6rem 0; border-bottom: 2px solid var(--border-color); }
   #education .pastel-table tr[hidden] { display: none; }
 }
+
+/* Education table as a stacked list on phones */
+@media (max-width: 600px) {
+  #education .pastel-table,
+  #education .pastel-table tbody,
+  #education .pastel-table tr,
+  #education .pastel-table td { display: block; }
+
+  #education .pastel-table thead,
+  #education .pastel-table tr[hidden] { display: none; }
+
+  #education .pastel-table td { border: 0; padding: 0.15rem 0.75rem; }
+  #education .pastel-table tr { padding: 0.6rem 0; }
+}
